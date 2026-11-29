@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
-import {C, cinzel, garamond, STAGE, stutter} from '../theme';
+import {C, cinzel, garamond, STAGE, stutter, CONTENT_TOP} from '../theme';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const useSpring = (delay = 0, damping = 14, mass = 0.7) => {
@@ -9,15 +9,17 @@ export const useSpring = (delay = 0, damping = 14, mass = 0.7) => {
   return spring({frame: f - delay, fps, config: {damping, mass}});
 };
 
-// Stage container: everything above the caption band
-export const Stage: React.FC<{children: React.ReactNode; bg?: string; punch?: number}> = ({children, bg = C.bg2, punch = 0}) => {
+// Stage: fills the whole card. Graphic scenes draw in a 1080x1000 content box (between title & caption boxes);
+// `full` scenes (maps, environments) draw edge to edge in card coords (1080x1590).
+export const Stage: React.FC<{children: React.ReactNode; bg?: string; punch?: number; full?: boolean}> = ({children, bg = C.bg2, punch = 0, full}) => {
   const f = useCurrentFrame();
-  // slow push on every beat + optional punch-in at frame `punch`
   const push = interpolate(f, [0, 120], [1, 1.04], clamp);
   const pz = punch ? interpolate(f, [punch, punch + 5], [1, 1.08], {...clamp, easing: Easing.out(Easing.cubic)}) : 1;
   return (
-    <div style={{position: 'absolute', left: STAGE.x, top: STAGE.y, width: STAGE.w, height: STAGE.h, overflow: 'hidden', background: bg}}>
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${push * pz})`, transformOrigin: '50% 50%'}}>{children}</div>
+    <div style={{position: 'absolute', left: 0, top: 0, width: STAGE.w, height: STAGE.h, overflow: 'hidden', background: bg}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${push * pz})`, transformOrigin: '50% 52%'}}>
+        {full ? children : <div style={{position: 'absolute', left: 0, top: CONTENT_TOP, width: 1080, height: 1000}}>{children}</div>}
+      </div>
     </div>
   );
 };
@@ -69,6 +71,5 @@ export const Stamp: React.FC<{text: string; delay?: number; size?: number; y?: n
   );
 };
 
-export const Vignette: React.FC = () => (
-  <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,.65) 100%)', pointerEvents: 'none'}} />
-);
+// global vignette now lives in Video.tsx
+export const Vignette: React.FC = () => null;

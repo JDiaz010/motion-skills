@@ -8,7 +8,9 @@ Remotion project built with the motion-skills packs (map-animation, explainer, t
 
 | Path | What |
 |---|---|
-| `src/Video.tsx` | Beat table (start times from the voiceover), layout, audio mix (music at −18 dB) |
+| `src/Video.tsx` | Beat table (start times + title-box text), card layout, audio mix (music at −18 dB) |
+| `src/TitleBox.tsx` | Top title box (hook text on frame 0) |
+| `src/scenes/env.tsx` | Painted, animated environments: burning harbor, great hall (+ decayed), Serapeum at night, golden-hour Pharos, Hero's workshop, alternate-future Alexandria |
 | `src/scenes/beats.tsx` | The 21 visual beats |
 | `src/map/` | Vector Mediterranean map: camera, pins, routes, regions (12fps stutter on overlays) |
 | `src/Captions.tsx` | Word-by-word burned-in captions |
