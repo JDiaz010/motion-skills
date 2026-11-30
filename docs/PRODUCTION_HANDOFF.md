@@ -108,6 +108,7 @@ Final and frozen. The output, render settings, verification results and remainin
 | Building a shot rewrites its `src/data/plates/<shot>.json` | Commit the plates JSON together with `shots.py` changes. |
 | A full-resolution final is about 6.5 h of Cycles CPU (≈20 s per frame for 1,178 plate frames) | Renders are resumable: `use_overwrite=False` and `use_placeholder=True`. Re-running `render` skips finished frames. Check for 0-byte placeholders afterwards (`find blender/frames -size 0`). |
 | Interactive `sleep` is blocked in the agent shell | Wait on renders with an `until …; do sleep 20; done` loop in a background task. |
+| The cloud container is reclaimed when the session goes idle, which kills a detached render (this happened during the Archive 002 final; disk contents survived) | Keep a background `until` watcher running for the whole render (max 2 h, then re-arm); a scheduled check-in alone does not keep the container alive. To resume, **delete the 0-byte placeholder first** (`find blender/frames -size 0 -delete`), or it is skipped. Then run `render all both` (no rebuild), `medallion`, and `SKIP_BLENDER=1 ./make_episode.sh final`. |
 
 ## 10. Branches and key locations
 - **`claude/magical-brahmagupta-r19qev`** (develop here):
