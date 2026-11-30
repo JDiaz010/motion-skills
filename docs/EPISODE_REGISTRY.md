@@ -37,9 +37,9 @@ Every episode of **The Unknown Archive**, with its status, location and outputs.
   | Protected assets | `vela_{base,v2,v3}.blend` hashes match the backups; `claude/zen-mayer-1ts8am` still at `1ab8321` |
 
 - **Render time:** about 7 h of Cycles CPU on 4 cores for 1,178 plate frames (about 16–20 s per frame in ground shots, faster in space shots). The container was reclaimed once mid-render; the run resumed from disk (handoff §9).
+- **Post-final fix (approved by the user):** the crimson "MOON II · ESCAPING" label used to follow Moon II upward and cross the "NOT TO SCALE" note for about 6 frames (38.8–39.0 s). It now sits below the moon, is held at y ≥ 560 (new `minY` prop on `Label`), and fades out over 39.0–39.2 s (`src/vela/Labels.tsx`). Remotion-only; the plates are unchanged. The final was re-encoded with `SKIP_BLENDER=1 ./make_episode.sh final`.
 - **Remaining limitations (accepted):**
   - The turtles (s08) are small; they read at 1080 but are not a hero element.
   - The city (s05) is simple low-poly boxes.
   - In s03 the "not to scale" note sits over her hair (not her face) for about 1.5 s.
   - The original coast opening ends on its upward tilt into empty sky for about 0.2 s before the cut.
-  - At about 38.8–39.0 s (s10a), the crimson "MOON II · ESCAPING" label follows Moon II upward and crosses the "NOT TO SCALE" note for about 6 frames. It is in the approved preview too. A fix would be Remotion-only (fade the label before y ≈ 520 in `src/vela/Labels.tsx`), and would need approval because the cut is frozen.

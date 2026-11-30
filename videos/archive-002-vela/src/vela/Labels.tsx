@@ -6,11 +6,11 @@ import {PLATES, P3} from './plates';
 
 // TikTok ∩ YouTube Shorts UI-safe area (1080×1920): top 210, bottom 440, left 60, right 170
 export const SAFE = {top: 210, bottom: 1480, left: 60, right: 910};
-const Label: React.FC<{p: P3; dx?: number; dy?: number; text: string; o: number; color?: string; size?: number}> = ({p, dx = 0, dy = 0, text, o, color = C.cream, size = 38}) => {
+const Label: React.FC<{p: P3; dx?: number; dy?: number; text: string; o: number; color?: string; size?: number; minY?: number}> = ({p, dx = 0, dy = 0, text, o, color = C.cream, size = 38, minY = SAFE.top + 40}) => {
   if (!p || p[2] <= 0 || o < 0.01) return null;
   const half = (text.length * size * 0.74) / 2 + 26;
   const x = Math.min(SAFE.right - half, Math.max(SAFE.left + half, p[0] + dx));
-  const y = Math.min(SAFE.bottom - 40, Math.max(SAFE.top + 40, p[1] + dy));
+  const y = Math.min(SAFE.bottom - 40, Math.max(minY, p[1] + dy));
   return (
     <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) translateY(${(1 - o) * 10}px)`, opacity: o,
       fontFamily: mont, fontWeight: 600, fontSize: size, letterSpacing: 4, color, whiteSpace: 'nowrap', textShadow: '0 2px 10px rgba(0,0,0,.9)',
@@ -50,7 +50,8 @@ export const SpaceLabels: React.FC<{shot: 's10a_escape' | 's10b_collide'; lead?:
       {shot === 's10a_escape' ? (
         <>
           <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 520, textAlign: 'center', opacity: o(36.2, 36.8, 37.9, 38.3), fontFamily: mont, fontWeight: 600, fontSize: 52, letterSpacing: 8, color: C.crimsonHot, textShadow: '0 2px 12px rgba(0,0,0,.9)'}}>UNSTABLE ORBITS</div>
-          <Label p={d.moon2} dy={-70} text="MOON II · ESCAPING" o={o(38.3, 38.8)} size={36} color={C.crimsonHot} />
+          {/* below the moon, held under the note (y ≥ 560), and faded as the moon leaves, so it never crosses the note */}
+          <Label p={d.moon2} dy={70} minY={560} text="MOON II · ESCAPING" o={o(38.3, 38.8, 39.0, 39.2)} size={36} color={C.crimsonHot} />
         </>
       ) : (
         <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 520, textAlign: 'center', opacity: o(40.6, 41.1), fontFamily: mont, fontWeight: 600, fontSize: 52, letterSpacing: 8, color: C.crimsonHot, textShadow: '0 2px 12px rgba(0,0,0,.9)'}}>OR A COLLISION</div>
