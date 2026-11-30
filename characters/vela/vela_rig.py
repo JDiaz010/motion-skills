@@ -169,6 +169,8 @@ def build(out_path):
     # Index shard gets its own glow material so its glow is independently controllable
     idx_mat = BA.mat("cyan").copy()
     idx_mat.name = "index_glow"
+    ins_mat = BA.mat("cyan").copy()        # Archive insignia: illuminated on activation (Stage 3)
+    ins_mat.name = "insignia_glow"
 
     # ---------------- armature -------------------------------------------
     arm_data = bpy.data.armatures.new("VELA_Rig")
@@ -232,6 +234,9 @@ def build(out_path):
     fbone("face", (0, 0.0, HC + 0.26), (0, 0.0, HC + 0.33), deform=False)
     OBS.add_bones(eb)
     IDX.add_bones(eb, rest["index_shard"])
+    import vela_actions3 as VA3
+    VA3.add_bones(eb, rest)
+    IDX.add_bones3(eb, rest["index_shard"])
     bpy.ops.object.mode_set(mode="OBJECT")
 
     # ---------------- merge pieces into skinned meshes --------------------
@@ -259,6 +264,8 @@ def build(out_path):
             remap = []
             for m in o.data.materials:
                 mm = idx_mat if (name == "INDEX_Shard" and m.name == "cyan") else m
+                if m.name == "cyan" and o.name.split(".")[0] in IDX.INSIGNIA_PIECES:
+                    mm = ins_mat
                 if mm not in mats:
                     mats.append(mm)
                 remap.append(mats.index(mm))
@@ -330,10 +337,20 @@ def build(out_path):
     setup_controls(arm, face_objs, idx_mat)
     OBS.setup_controls(arm, add_prop, drv_var)
     IDX.setup_controls(arm, beam_mat, holo_mat, add_prop, drv_var)
+    import vela_actions3 as VA3
+    mats3 = IDX.build_fx3(arm, HERE)
+    VA3.setup_ik(arm, add_prop, drv_var)
+    IDX.setup_controls3(arm, mats3, add_prop, drv_var)
+    IDX.exclude_from_outlines([o for o in bpy.data.objects if o.name.startswith(
+        ("INDEX_Beam", "INDEX_ScanRing", "INDEX_Holo", "INDEX_IDCard", "INDEX_Waypoint", "INDEX_Transition",
+         "INDEX_Transform"))])
     bc = arm.data.collections
     for gname, names in (("Coat", OBS.PANEL_BONES + ["coat_ctrl"]), ("Props", ["satchel"]),
                          ("Index", ["index_target", "index_holo"]),
-                         ("Mechanics", OBS.WIND_BONES + ["index_beam", "index_scanring", "index_follow"])):
+                         ("Mechanics", OBS.WIND_BONES + ["index_beam", "index_scanring", "index_follow",
+                                                         "index_transition", "index_transform", "prop.L", "prop.R"]),
+                         ("IK", ["hand_ik.L", "hand_ik.R", "elbow_pole.L", "elbow_pole.R"]),
+                         ("Coat", OBS.CAPE_BONES), ("Index", ["index_waypoint", "index_idcard"])):
         c = bc.get(gname) or bc.new(gname)
         for n in names:
             c.assign(arm.data.bones[n])
@@ -341,6 +358,7 @@ def build(out_path):
         pass
     import vela_actions
     vela_actions.build_actions(arm)
+    VA3.build(arm)
     arm.data.pose_position = "POSE"
     bpy.context.view_layer.update()
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out_path), compress=True)

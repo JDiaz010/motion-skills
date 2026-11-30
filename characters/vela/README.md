@@ -55,3 +55,31 @@ VM.set_root_yaw_keys(arm, [(0, -30)])
 VM.bake_root_motion(arm, 0, 272)      # travel from the planted foot
 VM.bake_secondary(arm, 0, 272)        # coat panels + satchel
 ```
+
+## Stage 3 (in review): `vela_v3.blend`
+`vela_v2.blend` (both approved outfits) and Stage 1 stay untouched; snapshots are in `backup/`.
+
+| New | Use |
+|---|---|
+| `VELA_run` (16f) / `VELA_jog` (20f) | In place; `bake_root_motion` handles the flight phase (≈3.4 m/s and 1.8 m/s) |
+| `VELA_look_around`, `VELA_look_up` | Survey a space; gaze up at structures or the sky (holds on the last key) |
+| `VELA_inspect` | Lean in, head tilts, point at a detail, hand to chin |
+| `VELA_pick_hold_place` | Right-hand IK reach, grasp, lift, inspect, place. Carry the object with `vela_motion.attach_prop(obj, arm, "prop.R", 31, 97, f0, f1)` |
+| `VELA_react_discovery`, `VELA_react_startle` | Discovery (open, lifted) and unexpected event (quick recoil) |
+| `VELA_holo_interact` | Tap, tap, swipe, two-hand pinch-open on a hologram |
+| `vela_motion.walk_to()` | Plans start → walk cycles → stop toward a target and returns the start mark so she lands exactly `stop_short` from it |
+| IK | `hand_ik.L/R` (`["ik"]` 0–1), `elbow_pole.L/R`, sockets `prop.L/R` |
+| Cape | `cape_FL/BL/BR/FR` get subtle secondary from `bake_secondary` |
+
+**Narration performance** (`vela_lipsync.py`, `vela_perform.py`):
+- `perform(arm, audio, words, tones=[(t0, t1, "curious" | "analytical" | "respectful" | "cautious" | "expressive")], looks=[(t0, t1, "camera" | "up" | ... | (x, z))], gestures="standing" | "walking" | "none")` builds six independent NLA layers: mouth, blink, eyes, head, face and arms.
+- Lip sync is driven by the actual audio. Mouth openness, nods, brow accents and gesture size all scale with the tone.
+- Gestures have a cooldown and rotate between variants, so nothing repeats.
+
+**The Index** (`index_ctrl` properties):
+- `waypoint`: navigation marker, plus `vela_motion.index_fly_to()`
+- `identify`: ID card; set its text with `vela_index.set_idcard()`
+- `diagram`: shows any hologram bound with `vela_index.bind_to_index()`
+- `transition`: expanding holographic shell for scene changes
+- `transform`: outfit sweep, via `vela_motion.outfit_transform(arm, frame, to_outfit)`
+- `insignia`: lights her Archive pin, sigil and clasp gems

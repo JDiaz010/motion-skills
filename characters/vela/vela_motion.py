@@ -69,7 +69,7 @@ def set_root_yaw_keys(arm, keys):
         rt.keyframe_insert("rotation_quaternion", frame=f, group="root")
 
 
-def bake_root_motion(arm, f0, f1, start=(0, 0), hyst=0.012):
+def bake_root_motion(arm, f0, f1, start=(0, 0), hyst=0.012, flight=0.03):
     scn = bpy.context.scene
     pb = arm.pose.bones
     rt = pb["root"]
@@ -83,15 +83,23 @@ def bake_root_motion(arm, f0, f1, start=(0, 0), hyst=0.012):
         rot[f] = M.to_3x3()
         low[f] = {s: rel[f][s].z for s in ("L", "R")}
     planted = "L" if low[f0]["L"] <= low[f0]["R"] else "R"
+    ground = min(min(v.values()) for v in low.values())
+    vel = Vector((0, 0, 0))
     T = Vector((start[0], start[1], 0))
     stats = {"double_support_drift_max": 0.0}
     plant_hist = {}
     for f in range(f0, f1 + 1):
         if f > f0:
             other = "R" if planted == "L" else "L"
-            if low[f][other] < low[f][planted] - hyst:
-                planted = other
-            T = T + rot[f - 1] @ rel[f - 1][planted] - rot[f] @ rel[f][planted]
+            if min(low[f].values()) > ground + flight:          # both feet off the ground: ballistic
+                T = T + vel
+            else:
+                if low[f][other] < low[f][planted] - hyst:
+                    planted = other
+                step = rot[f - 1] @ rel[f - 1][planted] - rot[f] @ rel[f][planted]
+                step.z = 0.0
+                vel = step
+                T = T + step
             T.z = 0.0
             # drift of the non-planted foot while both are on the ground
             if abs(low[f][other] - low[f][planted]) < 0.01:
@@ -144,6 +152,9 @@ def bake_secondary(arm, f0, f1):
     amt, stiff = float(cc["secondary"]), float(cc["stiffness"])
     items = {code: (f"coat_{code}.01", f"coat_{code}.02") for code in OBS.PANELS}
     items["satchel"] = ("satchel", None)
+    if "cape_FL" in pb:
+        for code in ("FL", "BL", "BR", "FR"):
+            items[f"cape_{code}"] = (f"cape_{code}", None)
     for b1, b2 in items.values():
         for b in (b1, b2):
             if b:
@@ -157,17 +168,21 @@ def bake_secondary(arm, f0, f1):
         FW[f] = (Hd @ Vector((0, -1, 0))).xy.normalized()
         P[f] = {k: arm.matrix_world @ pb[b1].head for k, (b1, _) in items.items()}
     # pass 2: integrate springs
-    dt = 1.0 / FPS
+    dt = 1.0 / scn.render.fps
     sub = 4
     out = {k: {} for k in items}
     for k, (b1, b2) in items.items():
-        is_sat = k == "satchel"
-        w0 = 2 * math.pi * (1.9 if is_sat else 1.35) * math.sqrt(stiff)
+        is_sat = k == "satchel" or k.startswith("cape_")
+        is_cape = k.startswith("cape_")
+        w0 = 2 * math.pi * (2.6 if is_cape else 1.9 if is_sat else 1.35) * math.sqrt(stiff)
         w1 = 2 * math.pi * 2.1 * math.sqrt(stiff)
         z0, z1 = (0.22, 0.3) if not is_sat else (0.18, 0.3)
-        KA = (0.030 if not is_sat else 0.045) * amt
-        KV = (0.13 if not is_sat else 0.05) * amt
+        KA = (0.030 if not is_sat else 0.018 if is_cape else 0.045) * amt
+        KV = (0.13 if not is_sat else 0.045 if is_cape else 0.05) * amt
         KW = 0.035 * amt
+        if is_cape:
+            th = math.radians({"FL": 45, "BL": 135, "BR": 225, "FR": 315}[k[5:]])
+            radial = Vector((math.sin(th), -math.cos(th)))
         if not is_sat:
             a0, a1 = OBS.PANELS[k]
             th = math.radians((a0 + a1) / 2)
@@ -182,6 +197,9 @@ def bake_secondary(arm, f0, f1):
             a_prev, a_next = FW[f - 1], FW[f + 1]
             yaw_rate = math.atan2(a_prev.x * a_next.y - a_prev.y * a_next.x, a_prev.dot(a_next)) / (2 * dt)
             D = -al * KA - vl * KV
+            if is_cape:
+                D += radial * KW * 0.5 * yaw_rate * yaw_rate
+                D.y = min(D.y, 0.12) if k[5] == "F" else D.y      # front edge can't swing into the chest
             if not is_sat:
                 D += radial * KW * yaw_rate * yaw_rate
             tgt = Vector((max(-0.6, min(0.6, D.x)), max(-0.9, min(0.9, D.y))))
@@ -247,3 +265,107 @@ def enable_cinematic_cloth(arm, quality=6):
         if not any(m.type == "COLLISION" for m in o.modifiers):
             o.modifiers.new("Collision", "COLLISION")
     return cl
+
+
+# ------------------------------------------------------------------ Stage 3 helpers --
+WALK_TRAVEL_PER_CYCLE = 1.132   # measured (Stage 2 review)
+
+
+WALK_START_STOP_TRAVEL = 0.53  # measured: walk_start + walk_stop together
+
+
+def walk_to(start_frame, from_xy, to_xy, stop_short=0.55, fps_scale=1.0):
+    """Plan a walk toward an environmental target.
+    Walks come in whole cycles (1.132 m), so the planner picks the cycle count and returns the
+    exact start mark that lands her `stop_short` metres from the target:
+        strips, yaw, end_frame, start_xy = walk_to(...)
+        bake_root_motion(arm, f0, f1, start=start_xy)
+    (pass the returned start_xy; if the start position is fixed, she lands within ~0.56 m)."""
+    dx, dy = to_xy[0] - from_xy[0], to_xy[1] - from_xy[1]
+    d = math.hypot(dx, dy)
+    yaw = math.degrees(math.atan2(dx, -dy))           # facing -Y at yaw 0
+    need = d - stop_short
+    n = max(0, int(round((need - WALK_START_STOP_TRAVEL) / WALK_TRAVEL_PER_CYCLE)))
+    travel = WALK_START_STOP_TRAVEL + n * WALK_TRAVEL_PER_CYCLE
+    ux, uy = dx / d, dy / d
+    start_xy = (to_xy[0] - ux * (travel + stop_short), to_xy[1] - uy * (travel + stop_short))
+    f = start_frame
+    strips = [("VELA_walk_start", f)]
+    f += 12
+    if n:
+        strips.append(("VELA_walk", f, n))
+        f += 24 * n
+    strips.append(("VELA_walk_stop", f))
+    return strips, yaw, f + 20, start_xy
+
+
+def attach_prop(obj, arm, socket, grab, release, f0, f1):
+    """Bake an object into the hand between grab and release frames (deterministic, no Child-Of pops)."""
+    scn = bpy.context.scene
+    scn.frame_set(grab)
+    S0 = arm.matrix_world @ arm.pose.bones[socket].matrix
+    offset = S0.inverted() @ obj.matrix_world
+    rest = obj.matrix_world.copy()
+    mats = {}
+    for f in range(f0, f1 + 1):
+        scn.frame_set(f)
+        if f < grab:
+            mats[f] = rest
+        elif f <= release:
+            mats[f] = arm.matrix_world @ arm.pose.bones[socket].matrix @ offset
+        else:
+            mats[f] = mats[release]
+    obj.rotation_mode = "QUATERNION"
+    for f, M in mats.items():
+        loc, rot, sc = M.decompose()
+        obj.location, obj.rotation_quaternion = loc, rot
+        obj.keyframe_insert("location", frame=f)
+        obj.keyframe_insert("rotation_quaternion", frame=f)
+
+
+def key_index(arm, frame, **props):
+    ic = arm.pose.bones["index_ctrl"]
+    for k, v in props.items():
+        ic[k] = v
+        ic.keyframe_insert(f'["{k}"]', frame=frame, group="index")
+
+
+def index_fly_to(arm, f0, f1, world_point, arc=0.25):
+    """Navigation: move the Index from where it is at f0 to a world point at f1 with a gentle arc."""
+    import vela_rig as VR
+    scn = bpy.context.scene
+    ic = arm.pose.bones["index_ctrl"]
+    scn.frame_set(f0)
+    rest = arm.data.bones["index_ctrl"].head_local
+    root_m = (arm.matrix_world @ arm.pose.bones["root"].matrix)
+    start_local = ic.location.copy()
+    target_root = root_m.inverted() @ Vector(world_point)
+    end_local = VR.world_vec_to_local(arm, "index_ctrl", target_root - rest)
+    mid = (start_local + end_local) / 2 + VR.world_vec_to_local(arm, "index_ctrl", (0, 0, arc))
+    for f, v in ((f0, start_local), ((f0 + f1) // 2, mid), (f1, end_local)):
+        ic.location = v
+        ic.keyframe_insert("location", frame=f, group="index")
+
+
+def outfit_transform(arm, f0, to_outfit, dur=30):
+    """Reusable transformation: Index pulse + insignia flare + ring sweep; outfit swaps at the bright peak."""
+    root = arm.pose.bones["root"]
+    for f, v in ((f0, 0.0), (f0 + dur, 1.0)):
+        key_index(arm, f, transform=v)
+    for f, v in ((f0 - 6, 0.0), (f0 + 4, 1.0), (f0 + dur // 2, 0.7), (f0 + dur + 6, 0.0)):
+        key_index(arm, f, pulse=min(1.0, v), insignia=v)
+    root["outfit"] = 1 - to_outfit
+    root.keyframe_insert('["outfit"]', frame=f0 + dur // 2 - 1)
+    root["outfit"] = to_outfit
+    root.keyframe_insert('["outfit"]', frame=f0 + dur // 2)
+    fc = None
+    ad = arm.animation_data
+    for f in action_fcurves_of(ad.action):
+        if f.data_path.endswith('["outfit"]'):
+            for kp in f.keyframe_points:
+                kp.interpolation = "CONSTANT"
+
+
+def action_fcurves_of(act):
+    import vela_rig as VR
+    return VR.action_fcurves(act) if act else []

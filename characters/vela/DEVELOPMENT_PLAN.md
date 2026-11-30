@@ -35,8 +35,8 @@ Everything here imports the builder read-only, so the geometry, proportions, pal
 | # | Stage | Contents | Status |
 |---|---|---|---|
 | 1 | **Base model + rig + essentials** | Rigged base `.blend`, face and lip-sync controls, hands, Index controls; idle, walk, narrate layer, expressions, sheet gestures | **approved**, backed up in `backup/stage1_approved/` |
-| 2 | **Observer coat + motion refinements + Index interactions** | Hybrid-rigged Observer coat (wind, drama, thigh follow, flex drape, baked secondary); relaxed walk with pelvis/shoulder rotation and a stable head; satchel secondary; foot-locked root motion; 192f idle; conversational talk layers; walk start/stop, turn, sit, crouch; Index follow-body, scan, hologram, pulse | **in review** |
-| 3 | Rest of the locomotion + interaction library | Run, look-around, point/present variants, inspect, pick-up (IK hand targets), environment interaction, discovery reactions, Index hand-off/summon variants | next |
+| 2 | **Observer coat + motion refinements + Index interactions** | Hybrid-rigged Observer coat, refined walk/idle/narration, foot-locked root motion, Index scan/hologram | **approved**, backed up in `backup/stage2_approved/` |
+| 3 | **Exploration library + narration performance + Index expansion + PoC** | Run/jog, look-around, look-up, inspect, pick/hold/place (hand IK), walk-to-target planner, discovery/startle reactions, holo interface; audio-driven lip sync + tone-based performance layers; cape secondary; Index navigation/ID/diagrams/transitions/outfit transform/insignia; Archive 002 vertical proof-of-concept | **in review** |
 | 4 | Render presets | Original low-poly · 2.5D cel · flat 2D cartoon · cinematic stylized · holographic · scientific wireframe, as scene/material presets on one asset | after 3 |
 | 5 | The Index FX kit (rest) | Transition wipe, wardrobe-transform burst, richer hologram content, event reactions | after 4 |
 | 6 | Expedition · Astral · Projection outfits | Built when episodes need them | on demand |
@@ -54,3 +54,18 @@ Each stage ends with low-res previews for approval before anything is finalized.
 - **Standing actions pin the stance:** the feet keep the standing relationship and weight shifts move the hips. Start walking from an idle **at a loop boundary** (idle frame 0/192 equals the stand pose). Crossfading from mid-idle into a walk can slide a foot by about 3 cm.
 - **Coat panels and the satchel** get secondary motion from `vela_motion.bake_secondary()` after the root bake. Wind lives on `coat_ctrl` and is live, not baked.
 - **Full cloth is optional:** `vela_motion.enable_cinematic_cloth()` for special shots only.
+
+## Observer coat: known limitations (deep crouch)
+The coat stays on the approved hybrid rig. In a **deep crouch** (thigh flexion past about 95°):
+- Each lower panel is two rigid segments, so the **back hem can graze or dip a few centimetres into a flat floor** behind her at the lowest point, and the hem line reads straight rather than pooling.
+- On uneven ground the panels don't detect the surface: there are no collisions in the default workflow.
+- If the front panels drape over the knees while she also leans far forward, they can touch the shins.
+
+Fixes, in order of preference:
+1. Raise `coat_ctrl.follow_legs` slightly (1.1–1.3) for that shot.
+2. Key a small upward rotation on `coat_BL.02` / `coat_BR.02`.
+3. Hold the deepest crouch frame for less time, or frame it above the hem.
+4. For hero shots only: `vela_motion.enable_cinematic_cloth()`. This is optional and never part of the default workflow.
+
+## Lip sync note
+Rhubarb Lip Sync couldn't be run in this environment (running downloaded binaries is blocked), so `vela_lipsync.py` does the analysis in Python. It uses the narration audio's loudness envelope, the ElevenLabs/whisper word timings and the CMU pronouncing dictionary, and outputs the same Rhubarb X/A–H mouth set. Real Rhubarb JSON can be dropped in through `load_rhubarb_json()`.

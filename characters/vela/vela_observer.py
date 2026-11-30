@@ -32,6 +32,7 @@ ROWS = [  # z, rx, ry   (A-line flare, hem below the knee)
     (0.385, 0.249, 0.194),
 ]
 HINGE_Z, MID_Z, HEM_Z = 0.905, 0.640, 0.385
+CAPE = {"FL": 45, "BL": 135, "BR": 225, "FR": 315}     # cape bone angles (deg from front toward her left)
 FOLLOW = {"FL": 0.55, "FR": 0.55, "BL": 0.32, "BR": 0.32}   # thigh-follow influence
 PANEL_SIDE = {"FL": "L", "BL": "L", "BR": "R", "FR": "R"}
 PHASE = {"FL": 0.0, "BL": 1.7, "BR": 3.1, "FR": 4.6}
@@ -200,8 +201,20 @@ def weights(src, joint_bone, co):
     if src.startswith(("OBS_Mantle", "OBS_MantleTrim")):
         side = "L" if co.x > 0 else "R"
         t = max(0.0, min(1.0, (abs(co.x) - 0.15) / 0.12)) * max(0.0, min(1.0, (1.33 - co.z) / 0.12))
-        w = 0.45 * t
-        return {"chest": 1 - w, f"upper_arm.{side}": w} if w > 0.001 else {"chest": 1.0}
+        wa = 0.45 * t
+        # lower mantle edge rides the four cape bones (secondary motion), blended by angle
+        wc = 0.8 * max(0.0, min(1.0, (1.315 - co.z) / 0.11)) * (1 - wa)
+        out = {"chest": max(0.0, 1 - wa - wc)}
+        if wa > 0.001:
+            out[f"upper_arm.{side}"] = wa
+        if wc > 0.001:
+            ang = math.degrees(math.atan2(co.x, -co.y)) % 360          # 0 = front, 90 = her left
+            for code, ca in CAPE.items():
+                d = abs((ang - ca + 180) % 360 - 180)
+                k = max(0.0, 1 - d / 90.0)
+                if k > 0:
+                    out[f"cape_{code}"] = out.get(f"cape_{code}", 0) + wc * k
+        return out
     if src.startswith(SATCHEL_PIECES):
         return {"satchel": 1.0}
     return None
@@ -218,6 +231,12 @@ def add_bones(eb):
         for b in (w1, b1, w2, b2):
             b.roll = 0.0
         w1.use_deform = w2.use_deform = False
+    for code, ca in CAPE.items():
+        t = math.radians(ca)
+        h = Vector((0.24 * math.sin(t), -0.155 * math.cos(t), 1.31))
+        tl = Vector((0.285 * math.sin(t), -0.19 * math.cos(t), 1.18))
+        b = eb.new(f"cape_{code}")
+        b.head, b.tail, b.parent, b.roll = h, tl, eb["chest"], 0.0
     s = eb.new("satchel")
     s.head, s.tail, s.parent = Vector((-0.105, -0.145, 0.975)), Vector((-0.105, -0.145, 0.86)), eb["hips"]
     cc = eb.new("coat_ctrl")
@@ -225,6 +244,7 @@ def add_bones(eb):
 
 
 PANEL_BONES = [f"coat_{c}.{n}" for c in PANELS for n in ("01", "02")]
+CAPE_BONES = [f"cape_{c}" for c in ("FL", "BL", "BR", "FR")]
 WIND_BONES = [f"coat_{c}.{n}" for c in PANELS for n in ("w1", "w2")]
 
 
