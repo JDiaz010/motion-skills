@@ -147,7 +147,7 @@ def seal(img, R, inner_fill=True, show_center=True, bottom_text="EVERY STORY HAS
     # text on the band
     ft = font("cinzel-900.ttf", band * 0.5)
     rt = R - band / 2 - band * 0.18
-    arc_text(img, "THE UNKNOWN ARCHIVES", ft, rt, -90, GOLD_LT, top=True, track=band * 0.07)
+    arc_text(img, "THE UNKNOWN ARCHIVE", ft, rt, -90, GOLD_LT, top=True, track=band * 0.13)
     fb = font("mont-600.ttf", band * 0.27)
     arc_text(img, bottom_text, fb, R - band / 2 + band * 0.1, 90, CYAN, top=False, track=band * 0.12)
     # side diamonds between the two texts
@@ -240,7 +240,7 @@ if os.path.exists(os.path.join(PL, "plate_reading_pf.png")):
     d = ImageDraw.Draw(img)
     d.text((C, y + S * 0.006), "UNKNOWN", font=f1, fill=(16, 10, 20), anchor="mm")
     d.text((C, y), "UNKNOWN", font=f1, fill=GOLD, anchor="mm")
-    # "THE" above, "ARCHIVES" below, tracked
+    # "THE" above, "ARCHIVE" below, tracked
     def tracked_c(text, f, yy, fill, tr):
         ws = [d.textlength(ch, font=f) for ch in text]
         tot = sum(ws) + tr * (len(text) - 1)
@@ -251,7 +251,7 @@ if os.path.exists(os.path.join(PL, "plate_reading_pf.png")):
         return tot
     tracked_c("THE", f0, y - S * 0.075, CYAN, S * 0.012)
     f2 = font("cinzel-900.ttf", S * 0.042)
-    tw = tracked_c("ARCHIVES", f2, y + S * 0.075, CREAM, S * 0.02)
+    tw = tracked_c("ARCHIVE", f2, y + S * 0.075, CREAM, S * 0.02)
     ly = y + S * 0.042
     d.line((C - S * 0.2, ly, C + S * 0.2, ly), fill=GOLD, width=int(S * 0.003))
     diamond(d, C, ly, S * 0.007, CYAN)
