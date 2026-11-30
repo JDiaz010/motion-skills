@@ -83,3 +83,12 @@ The custom audio-driven lip sync (`characters/vela/vela_lipsync.py`) produces ac
 - **Gentler bloom:** it starts at 74% luminance with lower strength, so the moons and holograms glow without washing out detail.
 - **Ink lines:** only on VELA and the Index. The environment stays flat-shaded, like the original Archive 002 three.js scenes.
 - **Performance layers:** narration layers (eyes, brows, head) now hold their last value past their final key, instead of releasing mid-shot.
+
+## Cinematic polish pass 2 (after creative approval, commit `ecd5c04`)
+- **Facial visibility:** the face key is ×1.35 brighter with a wider, softer spot, plus a cool back rim (`polish.add_rim`). The night palette is unchanged.
+- **Depth:** mid-ground boulders and basalt shards, a near ridge ring at about 78 m, the play area flattened so her feet touch the ground, and a steeper haze curve so near subjects keep contrast.
+- **Flooding (s05):** a seawall with a gold "TODAY'S HIGH TIDE" mark (labelled) and promenade lamps. The water starts below the mark, crosses it on "flooding" and tops the wall by about 15 cm into the streets. That's a modest rise, consistent with "could face greater flooding".
+- **Moons:** maria and crater facets on every moon, and both sky moons lit from one sun direction, so their terminators match.
+- **Mobile readability:** labels at 34–38 px on backing pills. The original tide diagram is used through `OrbitsVela` (a copy with ×1.35 labels).
+- **Safe areas:** captions, chrome, labels and notes all sit inside TikTok ∩ YouTube Shorts (top 210, bottom 440, left 60, right 170), verified with the `FilmVelaSafeCheck` stills.
+- **QA:** `qa/qa_shots.py` measured the grounding gap (now ≤ 1 cm in standing shots), the Index-to-lens distance (≥ 1.5 m) and face safe-area samples (0 outside). I also reviewed every cut ±0.15 s, and removed the double labels during the scene 3 → tide-diagram dissolve.

@@ -1,7 +1,7 @@
 # The Unknown Archive × VELA — production handoff
 
 The single source of truth for continuing production in a new session. Read it fully before changing anything.
-Last updated at commit `97b2e59` (plus this doc), branch `claude/magical-brahmagupta-r19qev`.
+Last updated after the cinematic polish pass (commit `ecd5c04`), branch `claude/magical-brahmagupta-r19qev`.
 
 ---
 
@@ -13,7 +13,7 @@ Last updated at commit `97b2e59` (plus this doc), branch `claude/magical-brahmag
 | Stage 2: Observer coat, refined walk/idle/narration, foot-locked root motion, Index scan/hologram | **Approved** (`backup/stage2_approved/`, commit `2f8d5aa`) |
 | Stage 3: exploration/interaction library, audio-driven performance, Index expansion, PoC | **Approved** (`backup/stage3_approved/`, commit `aacbf66`) |
 | Archive 002 proof-of-concept (14.7 s vertical) | **Approved** as artistic direction (`videos/vela-poc-archive-002/`) |
-| **Archive 002 full episode with VELA** | **Low-res preview delivered; awaiting approval** (`videos/archive-002-vela/previews/archive002_vela_preview_540x960.mp4`, commit `3a34acc`). The final 1080×1920 render has **not** been done. |
+| **Archive 002 full episode with VELA** | Creative direction, scene structure, VELA, the Index and branding were **approved**. A **cinematic polish pass** was then done (commit `ecd5c04`). Its new 540×960 preview (`videos/archive-002-vela/previews/archive002_vela_preview_540x960.mp4`) is **awaiting approval** before the final 1080×1920 render, which has **not** been done. |
 | Character-library expansion (stages 4–6: render presets, more FX, new outfits) | **Paused.** Only build what an episode needs. The user's priority is finishing Archive 002. |
 
 ## 2. Rules (from the user's approvals)
@@ -128,7 +128,9 @@ Last updated at commit `97b2e59` (plus this doc), branch `claude/magical-brahmag
   | Crimson (danger only) | `#b8322a` / `#e0503c` |
 
 - **Chrome:** grain overlay, vignette, gold hairline frame, and "THE UNKNOWN ARCHIVE / ARCHIVE 00N · TITLE" top-left. VELA's narrator medallion appears only while she narrates off-screen.
-- **Captions:** word-synced, uppercase Montserrat 900, keywords in gold, 1–4 words per page. Default band at y 1190, kept clear of VELA's face (face-aware bands in `CaptionsVela.tsx`).
+- **Captions:** word-synced, uppercase Montserrat 900, keywords in gold, 1–4 words per page. Bands are high 560 / mid 1190 / low 1310, chosen per page to stay clear of VELA's face (`CaptionsVela.tsx`), with insets of 80 left and 170 right.
+- **Safe area (TikTok ∩ YouTube Shorts, 1080×1920):** top 210, bottom 440 (content ends at y ≤ 1480), left 60, right 170 (the button rail). It's defined as `SAFE` in `src/vela/Labels.tsx`. Captions, chrome (medallion at 60/214 and title at y 262), labels and diagram notes all stay inside it.
+- **Diagram labels:** at least 34–38 px (mobile-readable) on a dark backing pill. The tide diagram's labels are enlarged ×1.35 in `src/vela/OrbitsVela.tsx`, a copy; the original `scenes/Orbits.tsx` stays unchanged.
 - **Motion language:** calm and premium with no overshoot. Easing curves come from `theme.ts`. Long holds, hard cuts and occasional short dissolves; one camera move per shot.
 - **Diagrams:** labelled "ILLUSTRATIVE DIAGRAM · NOT TO SCALE".
 
@@ -157,6 +159,16 @@ cd videos/archive-002-vela && npm ci          # or: cp -al ../vela-poc-archive-0
   - Each shot exports per-frame face and label screen positions to `src/data/plates/<shot>.json`.
 - **Polish:** applied by default in `shots.py` (camera-side face light, the Index rim, the Index kept off the lens, ridges, and haze from the depth pass with gentle bloom in `post.py`).
 - **Medallion:** `python blender/medallion.py` renders the mouth-shape portraits into `public/vela_medallion/`.
+- **Polish helpers:** `blender/polish.py`, applied automatically by `shots.py`:
+  - `detail_moons()`: maria and crater facets, with the sky moons sharing one sun direction
+  - `flatten_play_area()` and `ground_vela()`: feet on the surface
+  - `midground()`: boulders, basalt shards and a near ridge ring
+  - `add_rim()`: a cool back rim
+
+  `polish_lights` sets the face key to ×1.35 energy, a 30° spot and a softer blend.
+- **QA:** `python qa/qa_shots.py all` reports, per shot, the foot-to-ground gap, the closest Index-to-lens distance, and face samples outside the safe area.
+  - Gaps that look like +0.2 to +0.7 m are ray artifacts: the ray slipped past a mesh edge or started inside a curved surface. The real contact is the minimum.
+  - Check captions and labels against the safe area with `npx remotion still src/index.ts FilmVelaSafeCheck x.png --frame=N --scale=0.25`. That composition draws the safe box; it's for QA only.
 
 ### Remotion (graphics, captions, transitions)
 - **Compositions:** `FilmVela` (the new cut: `src/vela/*`) and `Film` (the original, unchanged).
@@ -177,11 +189,19 @@ cd videos/archive-002-vela && npm ci          # or: cp -al ../vela-poc-archive-0
 - **Plan:** `INTEGRATION_PLAN.md` holds the 14-scene table, shot mix (about 42% wide, 23% medium, 28% B-roll, 7% close-up), the science review and the polish list.
 - **Preview:** `previews/archive002_vela_preview_540x960.mp4` (57.5 s, 30 fps, narration). **Awaiting user approval.**
 - **Science:** all claims were verified. The tide visual shows **two** bulges (near and far side), labelled. Diagrams keep the not-to-scale note.
-- **Weak spots I flagged to the user:**
-  - Turtle hatchlings read small at preview size (s08).
-  - The city skyline is simple (s05).
-  - The "MOON II · ESCAPING" label is faint (s10a).
-  - Mid-arc camera moves were removed; the Index no longer crosses the lens.
+- **Polish pass (done, commit `ecd5c04`):**
+  - softer, brighter face light plus a cool back rim
+  - mid-ground and near-ridge depth, and grounding (gaps of 2–9 cm are now about 0–1 cm)
+  - the flood made legible: a seawall with a gold "today's high tide" mark that the water crosses on "flooding", lamps, and a label
+  - moon surface detail with consistent lighting
+  - larger labels on backing pills, every element inside the safe area
+  - s11 camera tracking her
+  - single labels through the dissolve into the tide diagram
+- **Remaining minor limitations:**
+  - The turtles are still small at 540×960; they read better at 1080.
+  - The city is simple boxes.
+  - In s03 the "not to scale" note sits over her hair, not her face, for about 1.5 s.
+  - The coast opening ends on its original upward tilt into empty sky for about 0.2 s before the cut.
 
 ## 9. Known bugs, limitations and workarounds
 | Issue | Workaround / status |
@@ -199,6 +219,8 @@ cd videos/archive-002-vela && npm ci          # or: cp -al ../vela-poc-archive-0
 | Shell working directory resets after background (`&`) commands | Use absolute paths in follow-up commands. |
 | Remotion `--scale` must yield integer width and height | Use 0.5 for preview and 1 for final. |
 | Rhubarb binary blocked | Custom lip sync, as above. |
+| PoC terrain sat 2–5 cm below zero under VELA, so her feet floated | Fixed in episode shots: `polish.flatten_play_area()` + `ground_vela()`. Don't edit `build_poc.py` (approved PoC). |
+| Building a shot changes its `src/data/plates/<shot>.json` (face and label positions) | Always commit the plates JSON together with `shots.py` changes. Captions and labels read it. |
 
 ## 10. Branches and key locations
 - **`claude/magical-brahmagupta-r19qev`** (this work, develop here):
@@ -214,7 +236,7 @@ cd videos/archive-002-vela && npm ci          # or: cp -al ../vela-poc-archive-0
 - **Ignored, rebuildable intermediates:** `blender/frames/`, `blender/scenes/`, `public/blender/`, `node_modules/` and `out/`. Rebuild them with `make_episode.sh`.
 
 ## 11. Pending tasks: exact next steps
-1. **Wait for the user's verdict on the Archive 002 preview.** Apply requested changes scene by scene, editing `blender/shots.py` (one function per shot) or `src/vela/*`. Then rebuild only the affected shots:
+1. **Wait for the user's verdict on the polished Archive 002 preview** (commit `ecd5c04`). Apply requested changes scene by scene, editing `blender/shots.py` (one function per shot) or `src/vela/*`. Then rebuild only the affected shots:
    ```bash
    python blender/shots.py build <shot>
    python blender/shots.py render <shot> both
@@ -222,9 +244,11 @@ cd videos/archive-002-vela && npm ci          # or: cp -al ../vela-poc-archive-0
    ```
    Re-render the preview with `SKIP_BLENDER=1 ./make_episode.sh preview`.
 2. Optional improvements the user may ask for:
-   - bigger or more detailed turtles (s08)
+   - bigger turtles (s08)
    - richer city geometry (s05)
-   - a brighter escaping label (s10a)
+   - moving the s03 note
+   
+   Re-run `qa/qa_shots.py` and the `FilmVelaSafeCheck` stills after any change.
 3. **After approval, the final render:**
    ```bash
    cd videos/archive-002-vela
