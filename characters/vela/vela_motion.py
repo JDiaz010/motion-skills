@@ -20,8 +20,10 @@ import vela_observer as OBS
 FPS = 24
 
 
-def build_nla(arm, tracks):
-    """tracks: [[(action, start, repeat, blend_type, blend_in, blend_out), ...], ...] bottom first."""
+def build_nla(arm, tracks, time_scale=1.0):
+    """tracks: [[(action, start, repeat, blend_type, blend_in, blend_out), ...], ...] bottom first.
+    time_scale: playback length factor for 24-fps-authored actions in another frame rate
+    (30 fps episode -> 1.25 keeps the same real-time speed). Start frames are scene frames."""
     ad = arm.animation_data or arm.animation_data_create()
     ad.action = None
     for t in list(ad.nla_tracks):
@@ -38,12 +40,17 @@ def build_nla(arm, tracks):
             bo = spec[5] if len(spec) > 5 else 0
             act = bpy.data.actions[name]
             if prev is not None and prev.frame_end > start:      # trim the previous strip to fit
-                prev.action_frame_end = prev.action_frame_start + (start - prev.frame_start) / max(1, prev.repeat)
+                prev.action_frame_end = prev.action_frame_start + (start - prev.frame_start) / (
+                    max(1, prev.repeat) * prev.scale)
             st = tr.strips.new(f"{name}_{start}", int(start), act)
+            if time_scale != 1.0:
+                st.scale = time_scale
             prev = st
             if hasattr(st, "action_slot") and len(act.slots):
                 st.action_slot = act.slots[0]
             st.repeat = repeat
+            if time_scale != 1.0:
+                st.scale = time_scale
             st.blend_type = blend
             st.extrapolation = "HOLD_FORWARD" if (i == 0 and spec is strips[-1]) else "NOTHING"
             st.blend_in, st.blend_out = bi, bo

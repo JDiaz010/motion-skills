@@ -1,0 +1,41 @@
+"""Episode plates: depth haze + gentle bloom (reduced vs the PoC so details stay readable).
+    python post.py <shot|all>  -> ../public/blender/<shot>/f_####.png"""
+import os, sys, glob
+import numpy as np
+from PIL import Image, ImageFilter
+HERE = os.path.dirname(os.path.abspath(__file__))
+HAZE_NEAR = np.array([0x24, 0x40, 0x6b], np.float32) / 255
+HAZE_FAR = np.array([0x13, 0x27, 0x4a], np.float32) / 255
+SPACE = ("s07_eclipse", "s10a_escape", "s10b_collide")
+
+
+def process(shot, i):
+    src = os.path.join(HERE, "frames", shot, "beauty", f"f_{i:04d}.png")
+    img = np.asarray(Image.open(src).convert("RGB"), np.float32) / 255
+    mp = os.path.join(HERE, "frames", shot, "mist", f"f_{i:04d}.png")
+    if os.path.exists(mp) and shot not in SPACE:
+        m = np.asarray(Image.open(mp).convert("L"), np.float32) / 255
+        ground = (m < 0.985).astype(np.float32)
+        h = (np.clip(m, 0, 1) ** 1.2 * 0.58 * ground)[..., None]        # atmospheric perspective
+        rows = np.linspace(0, 1, img.shape[0])[:, None, None]
+        img = img * (1 - h) + (HAZE_FAR * (1 - rows) + HAZE_NEAR * rows) * h
+    lum = img @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    mask = np.clip((lum - 0.74) / 0.22, 0, 1)[..., None]               # only true highlights bloom
+    bright = Image.fromarray((np.clip(img * mask, 0, 1) * 255).astype(np.uint8))
+    r = max(2, img.shape[1] // 110)
+    g1 = np.asarray(bright.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255
+    g2 = np.asarray(bright.filter(ImageFilter.GaussianBlur(r * 3)), np.float32) / 255
+    img = 1 - (1 - img) * (1 - np.clip(g1 * 0.28 + g2 * 0.32, 0, 1))
+    out = os.path.join(HERE, "..", "public", "blender", shot)
+    os.makedirs(out, exist_ok=True)
+    Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(os.path.join(out, f"f_{i:04d}.png"))
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, HERE)
+    shots = sorted(os.listdir(os.path.join(HERE, "frames"))) if sys.argv[1] == "all" else sys.argv[1].split(",")
+    for s in shots:
+        n = len(glob.glob(os.path.join(HERE, "frames", s, "beauty", "f_*.png")))
+        for i in range(n):
+            process(s, i)
+        print("post", s, n)

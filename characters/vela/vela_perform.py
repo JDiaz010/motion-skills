@@ -249,7 +249,7 @@ def add_tracks(arm, names, influence=None):
         if hasattr(st, "action_slot") and len(act.slots):
             st.action_slot = act.slots[0]
         st.blend_type = BLEND[key]
-        st.extrapolation = "NOTHING"
+        st.extrapolation = "HOLD"          # keep the last look / brow / tone value beyond the final key
         if influence and key in influence:
             st.use_animated_influence = False
             st.influence = influence[key]
