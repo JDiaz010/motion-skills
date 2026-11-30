@@ -52,7 +52,7 @@ The creative identity of the series. Technical how-to lives in [PRODUCTION_HANDO
 - **Type:** Cinzel for titles and the end card; Montserrat 900 for captions and 600 for labels.
 - **Chrome:** grain, vignette, gold hairline frame, and the channel lockup top-left ("THE UNKNOWN ARCHIVE / ARCHIVE 00N · TITLE / HOST · VELA"). VELA's medallion appears only when she narrates off-screen.
 - **Captions:** word-synced, uppercase, 1–4 words per page, keywords in gold. Never over her face or a labelled diagram.
-- **Diagrams:** labels at 34 px or larger on dark pills. Always include "ILLUSTRATIVE DIAGRAM · NOT TO SCALE" where proportions are simplified.
+- **Diagrams:** labels at 34 px or larger on dark pills. Always include "ILLUSTRATIVE DIAGRAM · NOT TO SCALE" where proportions are simplified. A label that follows a moving object fades out before it crosses other text.
 - **Lighting:** night is the house mood: moonlight rim, a soft camera-side face key, and cyan rim light from the Index. Depth comes from layered ridges and atmospheric haze.
 
 ## Motion and editing language

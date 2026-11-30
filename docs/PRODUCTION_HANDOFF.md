@@ -24,7 +24,7 @@ Branch `claude/magical-brahmagupta-r19qev`. Updated after the **Archive 002 fina
 | VELA character design (reference sheets) | **Approved, final, locked.** Do not redesign. |
 | Character Stages 1–3 (rig, both outfits, animation library, performance, the Index) | **Approved and locked** (`characters/vela/backup/stage{1,2,3}_approved/`) |
 | Archive 002 proof-of-concept | **Approved** (`videos/vela-poc-archive-002/`) |
-| **Archive 002 with VELA** | **Preview approved. The final 1080×1920 render is in progress** (`./make_episode.sh final`; resumable). See [EPISODE_REGISTRY.md](EPISODE_REGISTRY.md) for the output, settings and verification. |
+| **Archive 002 with VELA** | **Final, delivered and frozen** (`videos/archive-002-vela/final/archive002_vela_1080x1920.mp4`). See [EPISODE_REGISTRY.md](EPISODE_REGISTRY.md) for the settings, verification and limitations. Its shots now run on the shared kit, with identical output. |
 | Production kit (`production/`) | **Done:** the shared Blender shot toolkit, post, medallion, QA and the episode template, all extracted from Archive 002 |
 | **Archive 003** | **Waiting for the user's topic.** Don't start production before it arrives. |
 | Character-library expansion (render presets, new outfits) | **Paused.** Only build what an episode needs. |
@@ -76,7 +76,7 @@ python ../../production/qa/qa_shots.py . <shot|all>       # foot gap, Index-to-l
 - In QA, foot gaps that look like +0.2 to +0.7 m are ray artifacts; the real contact is the minimum.
 
 ### Remotion and the one-command build
-- `./make_episode.sh preview` gives `out/preview_540x960.mp4` (scale 0.5). `./make_episode.sh final` gives the 1080×1920 episode MP4 (H.264 CRF 17, preset slow, AAC 192k, yuv420p). `SKIP_BLENDER=1` reuses existing plates.
+- `./make_episode.sh preview` gives `out/preview_540x960.mp4` (scale 0.5). `./make_episode.sh final` renders with Remotion (H.264 CRF 17, preset slow, AAC 192k), then converts with ffmpeg to the delivery file `final/<name>_1080x1920.mp4` (limited-range BT.709 `yuv420p`, CRF 16, `+faststart`, audio copied). `SKIP_BLENDER=1` reuses existing plates.
 - Safe-area check: `npx remotion still src/index.ts FilmVelaSafeCheck x.png --frame=N --scale=0.25`.
 - `--scale` must give integer dimensions: 0.5 works, 1/3 does not.
 
@@ -107,6 +107,8 @@ Final and frozen. The output, render settings, verification results and remainin
 | PoC terrain sat 2–5 cm below zero under VELA | Fixed in shots by `polish.flatten_play_area()` + `ground_vela()`. Don't edit `build_poc.py` (approved PoC). |
 | Building a shot rewrites its `src/data/plates/<shot>.json` | Commit the plates JSON together with `shots.py` changes. |
 | A full-resolution final is about 6.5 h of Cycles CPU (≈20 s per frame for 1,178 plate frames) | Renders are resumable: `use_overwrite=False` and `use_placeholder=True`. Re-running `render` skips finished frames. Check for 0-byte placeholders afterwards (`find blender/frames -size 0`). |
+| Remotion writes full-range `yuvj420p` even with `--pixel-format=yuv420p` | `make_episode.sh` converts to limited-range BT.709 `yuv420p` with ffmpeg (SSIM 0.998). Check `pix_fmt=yuv420p` and `color_range=tv` in `ffprobe`. |
+| `from epkit import *` rebinds the episode's `HERE` to the kit's unset `HERE = None`, so `configure(HERE, …)` fails | Episode `shots.py` files keep their folder in `_DIR` (underscore names aren't star-imported) and call `configure(_DIR, SHOTS)`. The template already does this. |
 | Interactive `sleep` is blocked in the agent shell | Wait on renders with an `until …; do sleep 20; done` loop in a background task. |
 | The cloud container is reclaimed when the session goes idle, which kills a detached render (this happened during the Archive 002 final; disk contents survived) | Keep a background `until` watcher running for the whole render (max 2 h, then re-arm); a scheduled check-in alone does not keep the container alive. To resume, **delete the 0-byte placeholder first** (`find blender/frames -size 0 -delete`), or it is skipped. Then run `render all both` (no rebuild), `medallion`, and `SKIP_BLENDER=1 ./make_episode.sh final`. |
 

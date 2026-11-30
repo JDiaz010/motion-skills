@@ -59,7 +59,9 @@ Copy this skeleton:
 3. Run `./make_episode.sh preview` to get `out/preview_540x960.mp4`. **Send it for approval.**
 
 ## 6. Final (after approval only)
-Run `PY=/path/to/bpy-python ./make_episode.sh final`. It renders at 1080×1920, 30 fps, with 16 samples, adaptive sampling and denoising (resumable), and encodes H.264 CRF 17 (preset slow) with 192k AAC audio and yuv420p. Verify it with [QUALITY_CHECKLIST.md](QUALITY_CHECKLIST.md) §Final, then copy the MP4 into `$EP/previews/` or `$EP/final/`.
+Run `PY=/path/to/bpy-python ./make_episode.sh final`. It renders the plates at 1080×1920, 30 fps, with 16 samples, adaptive sampling and denoising, assembles with Remotion (H.264 CRF 17, AAC 192k), and writes the delivery file `$EP/final/final_1080x1920.mp4` (limited-range BT.709 `yuv420p`, audio copied). Rename it to `archive00N_<slug>_1080x1920.mp4` and verify it with [QUALITY_CHECKLIST.md](QUALITY_CHECKLIST.md) §Final encode.
+- Expect about 6–7 h of Cycles CPU for a one-minute episode. **Keep a background `until` watcher running the whole time**, because the container is reclaimed when the session goes idle. If that happens, follow the resume steps in the handoff §9.
+- Renders are resumable: re-running skips finished frames. Delete 0-byte placeholders first.
 
 ## 7. Close out
 Update [EPISODE_REGISTRY.md](EPISODE_REGISTRY.md), [PRODUCTION_HANDOFF.md](PRODUCTION_HANDOFF.md) (status and next steps) and, if new reusable assets were made, [ASSET_LIBRARY.md](ASSET_LIBRARY.md). Then commit and push.

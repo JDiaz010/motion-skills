@@ -37,9 +37,12 @@ Run at every preview and before delivering a final. Commands are given from the 
 - [ ] Every claim is checked and recorded in `INTEGRATION_PLAN.md`. Mechanisms are drawn correctly, effects are shown at a modest scale, and "not to scale" appears where needed.
 
 ## Final encode
-- [ ] `ffprobe` shows 1080×1920, `30/1` fps, H.264 `yuv420p`, AAC audio, and the duration equals `EPISODE.durationS`.
+- [ ] `ffprobe` shows 1080×1920, `30/1` fps, H.264 `yuv420p` with `color_range=tv` (not `yuvj420p`), AAC audio, and the duration equals `EPISODE.durationS`.
+- [ ] A full decode is clean: `ffmpeg -v error -i <final> -f null -` prints nothing.
 - [ ] Frame count = duration × 30: `ffprobe -count_frames -select_streams v:0 -show_entries stream=nb_read_frames`.
 - [ ] Audio sync: audio duration ≈ video duration (within 0.05 s). Spot-check a mid-film keyword against its caption reveal.
 - [ ] No missing plate frames: each `public/blender/<shot>` count equals the shot's frame count, and no 0-byte placeholders exist (`find blender/frames -size 0`).
-- [ ] Contact sheet of the final at about 1 fps, checked for artifacts. Caption readability checked at phone size.
+- [ ] Contact sheet of the final at about 1 fps, checked for artifacts. Caption readability checked at phone size, with full-resolution crops of the chrome and labels.
+- [ ] Moving labels: step through each label that tracks an object at 5 fps; it must fade out before it crosses another note, label or caption.
+- [ ] Loudness: `ffmpeg -i <final> -af volumedetect -vn -f null -` shows a peak below 0 dBFS.
 - [ ] Record the settings and results in [EPISODE_REGISTRY.md](EPISODE_REGISTRY.md) and the handoff.

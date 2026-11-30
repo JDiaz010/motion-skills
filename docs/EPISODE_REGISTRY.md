@@ -6,7 +6,7 @@ Every episode of **The Unknown Archive**, with its status, location and outputs.
 |---|---|---|---|---|---|
 | — | Library of Alexandria (vertical short, before the series format) | none | Delivered (read-only) | branch `claude/zen-mayer-1ts8am`, `videos/library-of-alexandria/` | `library-of-alexandria.mp4` on that branch |
 | 002 | The Second Moon (original, pre-VELA) | none | Work in progress, superseded by the VELA cut (read-only) | branch `claude/zen-mayer-1ts8am` @ `1ab8321`, `videos/archive-002-the-second-moon/` | previews only |
-| 002 | **The Second Moon, with VELA** | VELA (The Observer) | **Preview approved; final render in progress** | `videos/archive-002-vela/` | `videos/archive-002-vela/final/archive002_vela_1080x1920.mp4` |
+| 002 | **The Second Moon, with VELA** | VELA (The Observer) | **Final, delivered, frozen** (2026-11-30) | `videos/archive-002-vela/` | `videos/archive-002-vela/final/archive002_vela_1080x1920.mp4` |
 | 003 | — | VELA | **Waiting for the user's topic.** Don't start. | — | — |
 
 ## Archive 002 · The Second Moon, with VELA
@@ -20,12 +20,26 @@ Every episode of **The Unknown Archive**, with its status, location and outputs.
   | Blender plates | 1080×1920, 30 fps; Cycles CPU, 16 samples, adaptive sampling (threshold 0.02), OIDN denoising; Freestyle ink on VELA and the Index; a separate mist pass for depth haze |
   | Post | numpy/PIL depth haze (`m^1.45 × 0.6`, skipped for space shots) and gentle bloom (threshold 0.74) |
   | Assembly | Remotion `FilmVela`, scale 1 |
-  | Encode | H.264 (x264) CRF 17, preset slow, `yuv420p`; AAC 192 kb/s; MP4. Suitable for TikTok and YouTube Shorts. |
+  | Encode | Remotion: H.264 (x264) CRF 17, preset slow; AAC 192 kb/s. Then ffmpeg converts the full-range output (`yuvj420p`) to limited-range BT.709 `yuv420p`: x264 CRF 16, preset slow, High@4.1, `+faststart`, audio copied (SSIM 0.998 against the Remotion output). |
 
   16 samples were chosen with evidence: against 32 samples, the mean pixel difference after denoising was 0.18/255.
-- **Verification of the final:** FINAL_VERIFICATION_PENDING
+- **Output:** `final/archive002_vela_1080x1920.mp4`, 36.2 MB, about 5.0 Mb/s video. The intermediate `out/archive002_vela_1080x1920.mp4` (39.9 MB, `yuvj420p`) is git-ignored.
+- **Verification of the final** ([QUALITY_CHECKLIST.md](QUALITY_CHECKLIST.md) §Final encode, all passed):
+
+  | Check | Result |
+  |---|---|
+  | Format | H.264 High, 1080×1920, `30/1`, `yuv420p`, limited (tv) range, BT.709; AAC-LC 48 kHz stereo, about 189 kb/s |
+  | Frames | 1,725 decoded (57.5 s × 30); a full decode reports no errors |
+  | Audio sync | Video 57.500 s, audio 57.515 s; both streams start at 0.000 |
+  | Plates | Every shot's `public/blender/<shot>` count matches its cut (±1 frame of rounding at shot boundaries); 0 zero-byte placeholders |
+  | Loudness | Mean −28.7 dB, peak −7.1 dBFS (no clipping) |
+  | Visual | A 1-frame-per-2-s contact sheet plus full-resolution crops of the chrome, captions and diagram labels: no render artifacts, empty frames or pops; captions and labels readable |
+  | Protected assets | `vela_{base,v2,v3}.blend` hashes match the backups; `claude/zen-mayer-1ts8am` still at `1ab8321` |
+
+- **Render time:** about 7 h of Cycles CPU on 4 cores for 1,178 plate frames (about 16–20 s per frame in ground shots, faster in space shots). The container was reclaimed once mid-render; the run resumed from disk (handoff §9).
 - **Remaining limitations (accepted):**
   - The turtles (s08) are small; they read at 1080 but are not a hero element.
   - The city (s05) is simple low-poly boxes.
   - In s03 the "not to scale" note sits over her hair (not her face) for about 1.5 s.
   - The original coast opening ends on its upward tilt into empty sky for about 0.2 s before the cut.
+  - At about 38.8–39.0 s (s10a), the crimson "MOON II · ESCAPING" label follows Moon II upward and crosses the "NOT TO SCALE" note for about 6 frames. It is in the approved preview too. A fix would be Remotion-only (fade the label before y ≈ 520 in `src/vela/Labels.tsx`), and would need approval because the cut is frozen.
