@@ -547,11 +547,13 @@ SHOTS = {
         pose=("welcome", "smile", 8, (0, 0, 0)),
         yt=((0.0, -3.6, 1.3), (0.0, 4, 1.45), 30, 0.17, 0.035),
         tt=((0.0, -2.9, 1.05), (0.0, 4, 1.75), 26, 0.0, 0.0),
+        pf=((0.0, -1.35, 1.52), (0.0, 4, 1.56), 48, 0.0, 0.0),
     ),
     "reading": dict(
         pose=("reveal_index", "delight", -28, (0, 0, 0)),
         yt=((0.0, -3.4, 1.35), (0.0, 3, 1.5), 30, -0.12, 0.03),
         tt=((0.45, -3.1, 1.1), (0.45, 3, 1.8), 26, 0.0, 0.0),
+        pf=((0.05, -1.45, 1.5), (0.12, 3, 1.42), 44, 0.0, 0.0),
     ),
     "vault": dict(
         pose=("behold", "delight", 0, (0, 0.3, 0.24)),
@@ -592,11 +594,11 @@ def main():
     c.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     c.data.lens = lens
     c.data.clip_end = 200
-    W, H = (2560, 1440) if FMT == "yt" else (1080, 1920)
+    W, H = {"yt": (2560, 1440), "tt": (1080, 1920), "pf": (1080, 1080)}[FMT]
     s.render.resolution_x, s.render.resolution_y = int(W * SCALE), int(H * SCALE)
     s.render.resolution_percentage = 100
     s.render.film_transparent = False
-    s.render.line_thickness = SCALE * (2.6 if FMT == "yt" else 2.0)
+    s.render.line_thickness = SCALE * {"yt": 2.6, "tt": 2.0, "pf": 2.4}[FMT]
     s.cycles.samples = SAMPLES
     s.cycles.use_denoising = True
     s.cycles.max_bounces = 4
