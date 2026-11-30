@@ -1,11 +1,11 @@
 // Archive 002 × VELA edit decision list (global seconds, from the original narration timing).
 import React from 'react';
 import {Coast} from '../scenes/Coast';
-import {Orbits, ORBITS_START} from '../scenes/Orbits';
+import {OrbitsVela as Orbits, ORBITS_START} from './OrbitsVela';
 import {Sequence} from 'remotion';
 import {sec} from '../theme';
 import {PlateSeq} from './Plate';
-import {TideLabels, SpaceLabels} from './Labels';
+import {TideLabels, SpaceLabels, FloodLabels} from './Labels';
 
 export type Cut = {t0: number; t1: number; dissolve?: number; vela: boolean; el: React.ReactNode; band?: 'auto' | 'low' | 'mid' | 'high'};
 
@@ -14,7 +14,7 @@ export const EDIT: Cut[] = [
   {t0: 5.4, t1: 9.84, vela: true, el: <PlateSeq shot="s02_beautiful" />},
   {t0: 9.84, t1: 14.16, vela: true, el: <><PlateSeq shot="s03_gravity" /><TideLabels /></>},
   {t0: 14.16, t1: 21.0, dissolve: 0.4, vela: false, el: <Sequence from={-sec(14.16 - 0.4 - ORBITS_START)}><Orbits /></Sequence>},
-  {t0: 21.0, t1: 25.32, dissolve: 0.35, vela: true, el: <PlateSeq shot="s05_flood" lead={sec(0.35)} />},
+  {t0: 21.0, t1: 25.32, dissolve: 0.35, vela: true, el: <><PlateSeq shot="s05_flood" lead={sec(0.35)} /><FloodLabels lead={sec(0.35)} /></>},
   {t0: 25.32, t1: 26.96, vela: false, el: <Coast mode="bright" />},
   {t0: 26.96, t1: 29.33, vela: false, el: <PlateSeq shot="s07_eclipse" />},
   {t0: 29.33, t1: 32.28, vela: true, el: <PlateSeq shot="s08_turtles" />},

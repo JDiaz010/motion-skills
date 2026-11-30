@@ -16,7 +16,7 @@ def process(shot, i):
     if os.path.exists(mp) and shot not in SPACE:
         m = np.asarray(Image.open(mp).convert("L"), np.float32) / 255
         ground = (m < 0.985).astype(np.float32)
-        h = (np.clip(m, 0, 1) ** 1.2 * 0.58 * ground)[..., None]        # atmospheric perspective
+        h = (np.clip(m, 0, 1) ** 1.45 * 0.6 * ground)[..., None]        # atmospheric perspective (near subjects keep contrast)
         rows = np.linspace(0, 1, img.shape[0])[:, None, None]
         img = img * (1 - h) + (HAZE_FAR * (1 - rows) + HAZE_NEAR * rows) * h
     lum = img @ np.array([0.2126, 0.7152, 0.0722], np.float32)

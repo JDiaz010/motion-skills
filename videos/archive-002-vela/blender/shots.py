@@ -25,6 +25,7 @@ import vela_perform as PF  # noqa: E402
 import vela_actions as VA  # noqa: E402
 import build_archivist as BA  # noqa: E402
 import build_poc as POC  # noqa: E402
+import polish as PL  # noqa: E402   (cinematic polish pass)
 
 R = math.radians
 FPS = 30
@@ -97,8 +98,8 @@ def mountains(seed=3, r0=140, r1=210, hmin=10, hmax=38, color="#0c1527"):
 def polish_lights(arm, cam, face_energy=55.0, index_energy=26.0):
     """Soft camera-side face light, stronger cyan Index rim, Index kept clear of the lens."""
     L = bpy.data.lights.new("Face_Soft", "SPOT")
-    L.energy, L.color = face_energy, lin("#f3e4cc")
-    L.spot_size, L.spot_blend, L.shadow_soft_size = R(24), 0.9, 0.6
+    L.energy, L.color = face_energy * 1.35, lin("#f3e4cc")
+    L.spot_size, L.spot_blend, L.shadow_soft_size = R(30), 0.95, 0.9
     o = bpy.data.objects.new("Face_Soft", L)
     link(o, "POC_Lights")
     o.parent = cam
@@ -210,8 +211,13 @@ def present_arms(arm, t0, beats):
 def finish(name, arm, cam, extra_points=None):
     """Exclude environment from ink lines, set render, export face/labels screen data, save."""
     scn = bpy.context.scene
+    PL.detail_moons()
+    n0 = nframes(name)
+    if arm and any(o.parent == arm and not o.hide_render for o in bpy.data.objects if o.type == "MESH"):
+        PL.ground_vela(arm, n0)
+        PL.add_rim(arm, cam)
     env = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(
-        ("TIDE_", "SIM_", "POC_", "Sky", "CITY_", "SEA_", "BEACH_", "TURT_", "SPACE_", "ECL_", "MET_"))]
+        ("TIDE_", "SIM_", "POC_", "Sky", "CITY_", "SEA_", "BEACH_", "TURT_", "SPACE_", "ECL_", "MET_", "moon"))]
     IDX.exclude_from_outlines(env)
     scn.render.resolution_x, scn.render.resolution_y = RES
     scn.render.resolution_percentage = 100
@@ -253,8 +259,10 @@ def finish(name, arm, cam, extra_points=None):
 def night_env(arm):
     POC.build_world()
     POC.build_ground()
+    PL.flatten_play_area()
     POC.build_sky_moons()
     mountains()
+    PL.midground()
     POC.build_lights(arm)
     bpy.data.objects["Sim_Glow"].hide_render = True
 
@@ -432,11 +440,40 @@ def s05_flood():
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
     for v in bm.verts:
-        v.co = Vector((v.co.x * 3.2, v.co.y * 2.6, v.co.z * 1.4 - 0.2))
+        v.co = Vector((v.co.x * 3.2, v.co.y * 2.6, min(v.co.z * 1.4 - 0.2, 1.06)))   # flat plateau: both feet level
     bmesh.ops.translate(bm, verts=bm.verts, vec=(1.8, 2.2, 0))
     mesh_obj("CITY_Bluff", bm, [mat_basic("city_rock", "#1a2438", 1.0)])
-    # the flood: sea level rises past the street level during the line
-    water("SEA_Water", [(0, -0.35), (n, 0.65)], size=140, y0=40)
+    # waterfront: seawall with today's high-tide mark, promenade lamps
+    concrete = mat_basic("city_wall_sea", "#2a3347", 1.0)
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * 48, 13.3 + v.co.y * 0.6, -0.42 + (v.co.z + 0.5) * 0.77))
+    mesh_obj("CITY_Seawall", bm, [concrete])
+    goldm = mat_basic("city_tide_mark", "#e3a947", 0.6, 1.2, "#e3a947")
+    bm = bmesh.new()
+    for k in range(-24, 24):
+        x = k * 1.0
+        vs = [bm.verts.new(q) for q in ((x, 12.99, 0.02), (x + 0.55, 12.99, 0.02), (x + 0.55, 12.99, 0.06), (x, 12.99, 0.06))]
+        bm.faces.new(vs)
+    mesh_obj("CITY_TideMark", bm, [goldm])
+    lamp = mat_basic("city_lamp", "#ffd391", 0.5, 7.0, "#ffd391")
+    post = mat_basic("city_post", "#0d1320", 1.0)
+    for k in range(-5, 6):
+        x = k * 4.0 + 1.0
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1)
+        for v in bm.verts:
+            v.co = Vector((x + v.co.x * 0.08, 14.1 + v.co.y * 0.08, (v.co.z + 0.5) * 2.3))
+        mesh_obj(f"CITY_Post_{k}", bm, [post])
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1)
+        for v in bm.verts:
+            v.co = Vector((x + v.co.x * 0.22, 14.1 + v.co.y * 0.22, 2.35 + v.co.z * 0.16))
+        mesh_obj(f"CITY_Lamp_{k}", bm, [lamp])
+    # the flood: below today's high-tide mark -> over it on "flooding" -> over the seawall into the streets
+    F = lambda t: int(round((t - t0) * FPS))
+    water("SEA_Water", [(0, -0.42), (F(21.6), -0.36), (F(22.4), 0.06), (F(23.8), 0.38), (n, 0.5)], size=140, y0=40)
     arm.location = (0, 0, 1.18)
     cam, tgt = make_camera(26)
     polish_lights(arm, cam, face_energy=30)
@@ -444,9 +481,10 @@ def s05_flood():
     perform(arm, shot, t0, t1, [(0, 99, "cautious")],
             [(0, 23.2, (0.0, -0.03)), (23.2, 99, "left")], (1.8, 2.6), n)
     p = root_pos(arm, 0)
-    key_camera(cam, tgt, [(0, p + Vector((1.7, -4.2, 1.3)), Vector((0, 26, 3.0))),
-                          (n - 1, p + Vector((1.2, -3.4, 1.15)), Vector((0, 26, 2.6)))])
-    finish(name, arm, cam)
+    key_camera(cam, tgt, [(0, p + Vector((1.5, -3.3, 2.15)), Vector((-0.5, 15.5, 0.6))),
+                          (n - 1, p + Vector((1.3, -2.9, 2.0)), Vector((-0.5, 15.5, 0.5)))])
+    finish(name, arm, cam, {"tideline": lambda: Vector((-3.0, 12.99, 0.04)),
+                            "seawall": lambda: Vector((-3.0, 12.99, 0.35))})
 
 
 def s07_eclipse():
@@ -519,7 +557,9 @@ def s08_turtles():
         x0, y0 = rnd.uniform(-0.9, 0.7), rnd.uniform(-1.4, -0.5)
         sp = rnd.uniform(0.22, 0.32)
         for f in range(0, n + 1, 6):
-            o.location = (x0 + 0.03 * math.sin(f * 0.4 + k), y0 + sp * f / FPS, 0.01 - 0.03 * (y0 + sp * f / FPS) * 0)
+            xx, yy = x0 + 0.03 * math.sin(f * 0.4 + k), y0 + sp * f / FPS
+            zz = -0.03 * yy + noise.noise(Vector((xx * 0.3, yy * 0.3, 2))) * 0.05      # same field as the sand
+            o.location = (xx, yy, zz - 0.004)
             o.rotation_euler = (0, 0, R(180 + 12 * math.sin(f * 0.5 + k)))
             o.keyframe_insert("location", frame=f)
             o.keyframe_insert("rotation_euler", frame=f)
@@ -685,10 +725,13 @@ def s11_stable():
     shot = body(arm, [("VELA_walk", 0, 4), ("VELA_walk_stop", 120)], [(0, 95)], n)
     perform(arm, shot, t0, t1, [(0, 99, "expressive")], [(0, 44.6, "up_right"), (44.6, 99, "up")],
             (-2.0, -5.0), n)
-    p0, p1 = root_pos(arm, 0), root_pos(arm, n - 1)
-    mid = p0.lerp(p1, 0.5)
-    key_camera(cam, tgt, [(0, mid + Vector((-0.6, -6.2, 0.55)), mid + Vector((0.4, 0, 1.4))),
-                          (n - 1, mid + Vector((-0.4, -6.4, 1.9)), mid + Vector((0.5, 6.0, 8.5)))])
+    # track her across the ridge (she stays inside the 9:16 safe area) while craning gently up to the moons
+    keys = []
+    for f in (0, n // 3, 2 * n // 3, n - 1):
+        u = f / (n - 1)
+        p = root_pos(arm, f)
+        keys.append((f, p + Vector((-0.2, -6.4, 0.6 + 0.7 * u)), p + Vector((0.9, 6.0, 1.9 + 3.0 * u))))
+    key_camera(cam, tgt, keys)
     finish(name, arm, cam)
 
 

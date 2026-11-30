@@ -21,7 +21,7 @@ Wds.forEach((w, i) => {
   if (!next || punct || pause || cur.length >= 4 || chars > 20) { pages.push(cur); cur = []; }
 });
 
-const BANDS = {high: 560, mid: 1190, low: 1360};
+const BANDS = {high: 560, mid: 1190, low: 1310};   // every band inside the TikTok/Shorts safe area (block ends ≤ 1480)
 const BLOCK = 170;
 // diagrams that own the centre of frame: keep captions low there
 const FORCE: [number, number, keyof typeof BANDS][] = [[9.84, 14.16, 'low'], [35.8, 42.52, 'low']];
@@ -59,7 +59,7 @@ export const CaptionsVela: React.FC = () => {
   return (
     <>
       <div style={{position: 'absolute', left: 0, right: 0, top: top - 70, height: 300, background: 'linear-gradient(180deg, rgba(2,5,12,0) 0%, rgba(2,5,12,.45) 35%, rgba(2,5,12,.45) 65%, rgba(2,5,12,0) 100%)', pointerEvents: 'none'}} />
-      <div style={{position: 'absolute', top, left: 90, right: 130, height: BLOCK, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center'}}>
+      <div style={{position: 'absolute', top, left: 80, right: 170, height: BLOCK, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center'}}>
         {page.map((w, i) => {
           const p = interpolate(t, [w.t - 0.04, w.t + 0.16], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
           const active = t >= w.t && t < Math.max(w.e, w.t + 0.15) && (i === page.length - 1 || t < page[i + 1].t);
