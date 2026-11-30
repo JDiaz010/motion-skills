@@ -4,11 +4,11 @@ epkit — shared Blender toolkit for Unknown Archive episodes with VELA (30 fps,
 Every episode keeps only its cut list and shot functions in `<episode>/blender/shots.py`:
 
     import os, sys
-    HERE = os.path.dirname(os.path.abspath(__file__))
-    sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "production", "blender"))
+    _DIR = os.path.dirname(os.path.abspath(__file__))     # not HERE: the star import rebinds HERE
+    sys.path.insert(0, os.path.join(_DIR, "..", "..", "..", "production", "blender"))
     from epkit import *                       # helpers below + bpy/bmesh/math/Vector/...
     SHOTS = {"s01_name": (t0, t1), ...}       # narration seconds
-    configure(HERE, SHOTS)                    # episode dir = HERE/..: public/narration.mp3, src/data/words.json
+    configure(_DIR, SHOTS)                    # episode dir = _DIR/..: public/narration.mp3, src/data/words.json
     def s01_name(): ...                       # build one shot, end with finish(name, arm, cam[, points])
     if __name__ == "__main__":
         main(globals())

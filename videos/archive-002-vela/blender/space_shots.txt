@@ -1,0 +1,3 @@
+s07_eclipse
+s10a_escape
+s10b_collide

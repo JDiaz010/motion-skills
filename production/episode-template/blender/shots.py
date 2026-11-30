@@ -1,14 +1,14 @@
 """<Archive 00N> — Blender shots. Copy this file into <episode>/blender/ and add one function per shot.
 Shared helpers come from production/blender/epkit.py (see docs/EPISODE_TEMPLATE.md)."""
 import os, sys
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "..", "production", "blender")))
+_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.normpath(os.path.join(_DIR, "..", "..", "..", "production", "blender")))
 from epkit import *  # noqa: F401,F403
 
 SHOTS = {  # name: (t0, t1) in narration seconds — cut on word boundaries from src/data/words.json
     "s02_example": (5.0, 9.5),
 }
-configure(HERE, SHOTS)
+configure(_DIR, SHOTS)   # after the star import, which also binds the kit's own HERE
 
 
 def s02_example():
