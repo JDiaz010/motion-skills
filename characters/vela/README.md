@@ -3,25 +3,55 @@
 **The official design source is `../archivist/` (reference sheets + original builder), which is never modified.**
 This folder holds the rigged, reusable character built from it. See `DEVELOPMENT_PLAN.md` for the stages.
 
-## Stage 1 (in review)
 | File | What |
 |---|---|
-| `vela_base.blend` | Rigged VELA in the Archivist outfit, with the action library (open in Blender 4.4+ / 5.x) |
-| `vela_rig.py` | Rebuilds `vela_base.blend` from the official builder: `python vela_rig.py build vela_base.blend` |
-| `vela_preview.py` | Low-res test renders: `python vela_preview.py vela_base.blend out/ [turn face gestures deform walk idle narrate]` |
-| `previews/` | Review sheet and GIFs (walk, walk+narrate, idle) |
+| `vela_v2.blend` | **Stage 2 (in review):** rig with both outfits (`root["outfit"]`: 0 Archivist, 1 Observer), the full action library and the Index FX |
+| `vela_base.blend` | Stage 1 (approved); also preserved in `backup/stage1_approved/` together with its scripts and previews |
+| `vela_rig.py` | Builds the asset from the official builder: `python vela_rig.py build vela_v2.blend` |
+| `vela_observer.py` · `vela_index.py` · `vela_actions.py` | Observer coat, Index interaction rig, action library |
+| `vela_motion.py` | Shot tools: NLA stacking, foot-locked root motion, coat/satchel secondary bake, follow cam, optional cloth |
+| `vela_preview2.py` · `vela_review2.py` | Stage 2 test renders, review sheet and GIFs (`previews/stage2/`) |
 
-### Using the rig (`VELA_Rig`)
-- **Bone collections:** Body, Fingers, Face, Index (Mechanics is hidden).
-- **`face` bone properties:**
+## Using the rig (`VELA_Rig`)
+- **Bone collections:** Body, Fingers, Face, Index, Coat, Props (Mechanics is hidden).
+- **Outfit:** `root["outfit"]`: 0 = The Archivist, 1 = The Observer. The body, hair, glasses, face, trousers, boots and the Index are shared.
+- **Face (`face` bone):**
   - `mouth`: 0 X_rest · 1 A_mbp · 2 B_teeth · 3 C_open · 4 D_wide · 5 E_round · 6 F_pucker · 7 G_fv · 8 H_l (Rhubarb lip-sync set), then 9 smile · 10 laugh · 11 o · 12 smirk · 13 side · 14 frown · 15 firm · 16 talk
   - `eyes_L` / `eyes_R`: 0 open · 1 wide · 2 squint · 3 happy · 4 closed · 5 soft
   - `blink_L` / `blink_R`: 0–1
-- **Face bones:** `brow.L` / `brow.R` (move = raise, roll = angle), `eye.L` / `eye.R`, and `look` (both eyes follow, clamped to the face plane).
-- **`index_ctrl`:** move it to place the Index (it follows `root`). Properties: `to_palm_L` / `to_palm_R` (0–1 fly to the palm), `glow`, `bob`, `spin`.
-- **Meshes:** `VELA_Body`, `VELA_Hair`, `VELA_Glasses` and the `FACE_*` cards are shared by every outfit. Each `ARC_*` piece lives in `OUTFIT_Archivist`, so outfits can be swapped by collection.
-- **Actions:**
-  - `VELA_idle_breathe` (96f loop) and `VELA_walk` (24f in-place loop; root speed = custom property `stride_m_per_24f` / 24).
-  - `VELA_layer_narrate`: upper body + mouth only. Put it on an NLA track above locomotion.
-  - `VELA_expr_*` (face only), `VELA_gest_*` (sheet gestures), `VELA_hand_*` (hand poses) and `VELA_ref_Apose`.
-- **Layering:** locomotion = body; narrate/gesture = arms, neck and head; expressions and lip sync = face. Root travel is per shot.
+  - Bones: `brow.*`, `eye.*`, `look`
+- **The Index (`index_ctrl`):**
+  - `follow_body`: ride the chest for sit, crouch and run
+  - `to_palm_L` / `to_palm_R`, `glow`, `bob`, `spin`
+  - `scan`: beam and ring onto `index_target`, which you move to the object
+  - `holo`: hologram panel on `index_holo`; swap the packed placeholder image per episode
+  - `pulse`: reaction
+- **Observer coat (`coat_ctrl`):**
+  - `wind`, `wind_dir` (direction the coat is blown toward), `gust` (live)
+  - `follow_legs`
+  - `secondary`, `stiffness` (read by the secondary bake)
+  - Animators can key `coat_XX.01/.02` on top.
+
+## Actions
+| Action | Use |
+|---|---|
+| `VELA_idle_breathe` (192f loop) | Breathing, a weight shift R→L→R, a posture settle, irregular blinks, glances |
+| `VELA_walk` (24f) | Relaxed presenter walk, in place: pelvis yaw and roll, counter-rotating shoulders, stable head |
+| `VELA_walk_start` / `VELA_walk_stop` | Transitions from and to the idle stand pose |
+| `VELA_turn_step_L` | Stepping turn; rotate the root in the shot (feet stay locked by the root bake) |
+| `VELA_sit_down`, `VELA_crouch_down` | Sit and crouch from standing |
+| `VELA_layer_talk_arms` (standing) / `VELA_layer_talk_arms_R` (walking) | Conversational hands with pauses (REPLACE layer) |
+| `VELA_layer_talk_head` | Head beats, look at the object then back to camera, blinks, brows, placeholder mouth (COMBINE layer) |
+| `VELA_index_scan`, `VELA_index_holo`, `VELA_index_react`, `VELA_index_to_palm_L` | Index interactions |
+| `VELA_expr_*`, `VELA_gest_*`, `VELA_hand_*`, `VELA_ref_Apose` | Approved Stage 1 library, unchanged |
+
+## A shot, in code
+```python
+import vela_motion as VM
+VM.build_nla(arm, [[("VELA_walk_start", 0), ("VELA_walk", 12, 2), ("VELA_walk_stop", 60), ("VELA_idle_breathe", 80)],
+                   [("VELA_layer_talk_arms", 84, 1, "REPLACE", 10, 12)],
+                   [("VELA_layer_talk_head", 0, 1, "COMBINE")]])
+VM.set_root_yaw_keys(arm, [(0, -30)])
+VM.bake_root_motion(arm, 0, 272)      # travel from the planted foot
+VM.bake_secondary(arm, 0, 272)        # coat panels + satchel
+```

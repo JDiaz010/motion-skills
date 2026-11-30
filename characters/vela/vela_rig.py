@@ -22,6 +22,8 @@ from mathutils import Vector, Matrix, Euler, Quaternion
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "archivist"))
 import build_archivist as BA  # noqa: E402  (read-only reuse of the official design)
+import vela_observer as OBS  # noqa: E402
+import vela_index as IDX  # noqa: E402
 
 R = math.radians
 HC = BA.HC
@@ -56,7 +58,7 @@ GROUPS = [
     ("ARC_Trousers", "OUTFIT_Archivist", ["Thigh_", "Shin_"]),
     ("ARC_Boots", "OUTFIT_Archivist", ["BootShaft_", "BootCuff_", "Boot_", "Sole_"]),
     ("INDEX_Shard", "INDEX", ["Index_Shard", "Index_Ring"]),
-]
+] + OBS.GROUPS
 
 
 def group_of(name):
@@ -125,6 +127,9 @@ def build_face_cards():
 def weights_for(src_name, joint, co):
     """Bone weights for one vertex (world rest coords)."""
     b = JOINT2BONE[joint]
+    w = OBS.weights(src_name, b, co)
+    if w is not None:
+        return w
     if src_name == "Jacket_Lower":
         # skirt follows the thighs below the belt: blend hips -> thigh on the near side
         side = "L" if co.x > 0 else "R"
@@ -157,6 +162,7 @@ def build(out_path):
         if o.type == "MESH" and o.name.split("_")[0] in ("Eye", "Brow", "Mouth"):
             bpy.data.objects.remove(o)
     build_face_cards()
+    OBS.build_observer()
     bpy.context.view_layer.update()
 
     rest = {k: v.copy() for k, v in BA.REST.items()}
@@ -224,6 +230,8 @@ def build(out_path):
     fbone("mouth", (0, my, HC - 0.072), (0, my - 0.03, HC - 0.072))
     fbone("look", (0, -0.45, HC), (0, -0.48, HC), deform=False)
     fbone("face", (0, 0.0, HC + 0.26), (0, 0.0, HC + 0.33), deform=False)
+    OBS.add_bones(eb)
+    IDX.add_bones(eb, rest["index_shard"])
     bpy.ops.object.mode_set(mode="OBJECT")
 
     # ---------------- merge pieces into skinned meshes --------------------
@@ -317,8 +325,22 @@ def build(out_path):
     arm = bpy.data.objects["VELA_Rig"]
     face_objs = {k: bpy.data.objects[n] for k, n in face_keys.items()}
     idx_mat = bpy.data.materials["index_glow"]
+    os.makedirs(os.path.join(HERE, "textures"), exist_ok=True)
+    beam_mat, holo_mat = IDX.build_fx(arm, HERE)
     setup_controls(arm, face_objs, idx_mat)
-    build_actions(arm)
+    OBS.setup_controls(arm, add_prop, drv_var)
+    IDX.setup_controls(arm, beam_mat, holo_mat, add_prop, drv_var)
+    bc = arm.data.collections
+    for gname, names in (("Coat", OBS.PANEL_BONES + ["coat_ctrl"]), ("Props", ["satchel"]),
+                         ("Index", ["index_target", "index_holo"]),
+                         ("Mechanics", OBS.WIND_BONES + ["index_beam", "index_scanring", "index_follow"])):
+        c = bc.get(gname) or bc.new(gname)
+        for n in names:
+            c.assign(arm.data.bones[n])
+    for o in bpy.data.collections["OUTFIT_Observer"].objects:
+        pass
+    import vela_actions
+    vela_actions.build_actions(arm)
     arm.data.pose_position = "POSE"
     bpy.context.view_layer.update()
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out_path), compress=True)

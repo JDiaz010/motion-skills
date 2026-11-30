@@ -34,11 +34,11 @@ Everything here imports the builder read-only, so the geometry, proportions, pal
 ## Stages
 | # | Stage | Contents | Status |
 |---|---|---|---|
-| 1 | **Base model + rig + essentials** | Rigged base `.blend`, face and lip-sync controls, hands, Index controls; idle/breathe, walk, walk-and-narrate (layered), 8 expressions, 6 sheet gestures; rig/deformation/face tests and low-res previews | **in review** |
-| 2 | Locomotion + interaction library | Run, turn-in-place, look-around, sit, crouch, point/present variants, inspect, pick-up (IK hand targets), environment interaction, discovery reactions, Index interactions (summon, scan, hand-off); foot-locking IK | next |
-| 3 | The Observer outfit | Long charcoal/teal cloak-coat with gold accents on the same rig; coat panels weighted across hips/thighs and tested in walk, run and sit | after 2 |
+| 1 | **Base model + rig + essentials** | Rigged base `.blend`, face and lip-sync controls, hands, Index controls; idle, walk, narrate layer, expressions, sheet gestures | **approved**, backed up in `backup/stage1_approved/` |
+| 2 | **Observer coat + motion refinements + Index interactions** | Hybrid-rigged Observer coat (wind, drama, thigh follow, flex drape, baked secondary); relaxed walk with pelvis/shoulder rotation and a stable head; satchel secondary; foot-locked root motion; 192f idle; conversational talk layers; walk start/stop, turn, sit, crouch; Index follow-body, scan, hologram, pulse | **in review** |
+| 3 | Rest of the locomotion + interaction library | Run, look-around, point/present variants, inspect, pick-up (IK hand targets), environment interaction, discovery reactions, Index hand-off/summon variants | next |
 | 4 | Render presets | Original low-poly · 2.5D cel · flat 2D cartoon · cinematic stylized · holographic · scientific wireframe, as scene/material presets on one asset | after 3 |
-| 5 | The Index FX kit | Scan cone, hologram projector plane, map/diagram display, transition wipe, wardrobe-transform burst, event reactions | after 4 |
+| 5 | The Index FX kit (rest) | Transition wipe, wardrobe-transform burst, richer hologram content, event reactions | after 4 |
 | 6 | Expedition · Astral · Projection outfits | Built when episodes need them | on demand |
 | 7 | Episode integration | Lip sync from ElevenLabs WAVs (Rhubarb → `mouth` keys), Motion Skills overlays, shot templates | per episode |
 
@@ -48,3 +48,9 @@ Each stage ends with low-res previews for approval before anything is finalized.
 - Locomotion actions key the body only (the hips carry the vertical bob). The **root carries travel** and is animated per shot.
 - Narration and gesture layers key only the arms, neck and head, and sit on an NLA track above the locomotion.
 - Expression actions key only the face controls and brow/eye bones; lip sync keys only `mouth`. Face, upper-body gesture and locomotion layers stack without fighting.
+
+## Layering rules: Stage 2 additions
+- **Root travel is never keyed by hand.** `vela_motion.bake_root_motion()` derives it from the planted foot, so walks, starts, stops and turns don't slide.
+- **Standing actions pin the stance:** the feet keep the standing relationship and weight shifts move the hips. Start walking from an idle **at a loop boundary** (idle frame 0/192 equals the stand pose). Crossfading from mid-idle into a walk can slide a foot by about 3 cm.
+- **Coat panels and the satchel** get secondary motion from `vela_motion.bake_secondary()` after the root bake. Wind lives on `coat_ctrl` and is live, not baked.
+- **Full cloth is optional:** `vela_motion.enable_cinematic_cloth()` for special shots only.
