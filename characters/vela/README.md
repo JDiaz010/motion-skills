@@ -5,7 +5,7 @@ This folder holds the rigged, reusable character built from it. See `DEVELOPMENT
 
 | File | What |
 |---|---|
-| `vela_v2.blend` | **Stage 2 (in review):** rig with both outfits (`root["outfit"]`: 0 Archivist, 1 Observer), the full action library and the Index FX |
+| `vela_v2.blend` | **Stage 2 (approved):** rig with both outfits (`root["outfit"]`: 0 Archivist, 1 Observer), the full action library and the Index FX |
 | `vela_base.blend` | Stage 1 (approved); also preserved in `backup/stage1_approved/` together with its scripts and previews |
 | `vela_rig.py` | Builds the asset from the official builder: `python vela_rig.py build vela_v2.blend` |
 | `vela_observer.py` · `vela_index.py` · `vela_actions.py` | Observer coat, Index interaction rig, action library |
@@ -56,7 +56,7 @@ VM.bake_root_motion(arm, 0, 272)      # travel from the planted foot
 VM.bake_secondary(arm, 0, 272)        # coat panels + satchel
 ```
 
-## Stage 3 (in review): `vela_v3.blend`
+## Stage 3 (approved): `vela_v3.blend` is the current production asset
 `vela_v2.blend` (both approved outfits) and Stage 1 stay untouched; snapshots are in `backup/`.
 
 | New | Use |
@@ -83,3 +83,8 @@ VM.bake_secondary(arm, 0, 272)        # coat panels + satchel
 - `transition`: expanding holographic shell for scene changes
 - `transform`: outfit sweep, via `vela_motion.outfit_transform(arm, frame, to_outfit)`
 - `insignia`: lights her Archive pin, sigil and clasp gems
+
+## Status
+- Stages 1–3 are approved, with snapshots in `backup/stage{1,2,3}_approved/`.
+- **Use `vela_v3.blend` for production.** In 30-fps episodes, stack actions with `vela_motion.build_nla(..., time_scale=30/24)`.
+- Full project status, workflows and next steps: `../../docs/PRODUCTION_HANDOFF.md`.

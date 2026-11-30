@@ -22,3 +22,6 @@ A 14.7-second test of VELA as the host of **Archive 002 · The Second Moon**, us
 - **Atmosphere** (`post.py`): depth haze from a mist pass plus bloom.
 - **Motion Skills / Remotion** (`overlay/`): Archive 002's caption system (gold keywords), diagram labels pinned to 3D positions exported from Blender (`labels.json`), channel chrome, grain, vignette and audio.
 - Run everything with `./make_poc.sh`. The preview renders at 540×960, 24 fps.
+
+## Status
+**Approved** as the artistic direction for Archive 002 (with a cinematic polish pass, now applied in `videos/archive-002-vela/`). This proof-of-concept is kept as a reference. `videos/archive-002-vela/blender/shots.py` imports its environment builders from `build_poc.py`, so don't break `build_poc.py`'s functions.

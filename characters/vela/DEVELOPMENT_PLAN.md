@@ -36,10 +36,10 @@ Everything here imports the builder read-only, so the geometry, proportions, pal
 |---|---|---|---|
 | 1 | **Base model + rig + essentials** | Rigged base `.blend`, face and lip-sync controls, hands, Index controls; idle, walk, narrate layer, expressions, sheet gestures | **approved**, backed up in `backup/stage1_approved/` |
 | 2 | **Observer coat + motion refinements + Index interactions** | Hybrid-rigged Observer coat, refined walk/idle/narration, foot-locked root motion, Index scan/hologram | **approved**, backed up in `backup/stage2_approved/` |
-| 3 | **Exploration library + narration performance + Index expansion + PoC** | Run/jog, look-around, look-up, inspect, pick/hold/place (hand IK), walk-to-target planner, discovery/startle reactions, holo interface; audio-driven lip sync + tone-based performance layers; cape secondary; Index navigation/ID/diagrams/transitions/outfit transform/insignia; Archive 002 vertical proof-of-concept | **in review** |
-| 4 | Render presets | Original low-poly · 2.5D cel · flat 2D cartoon · cinematic stylized · holographic · scientific wireframe, as scene/material presets on one asset | after 3 |
+| 3 | **Exploration library + narration performance + Index expansion + PoC** | Run/jog, look-around, look-up, inspect, pick/hold/place (hand IK), walk-to-target planner, discovery/startle reactions, holo interface; audio-driven lip sync + tone-based performance layers; cape secondary; Index navigation/ID/diagrams/transitions/outfit transform/insignia; Archive 002 vertical proof-of-concept | **approved**, backed up in `backup/stage3_approved/` (commit `aacbf66`) |
+| 4 | Render presets *(deferred: only when an episode needs it)* | Original low-poly · 2.5D cel · flat 2D cartoon · cinematic stylized · holographic · scientific wireframe, as scene/material presets on one asset | after 3 |
 | 5 | The Index FX kit (rest) | Transition wipe, wardrobe-transform burst, richer hologram content, event reactions | after 4 |
-| 6 | Expedition · Astral · Projection outfits | Built when episodes need them | on demand |
+| 6 | Expedition · Astral · Projection outfits | Built when episodes need them | deferred |
 | 7 | Episode integration | Lip sync from ElevenLabs WAVs (Rhubarb → `mouth` keys), Motion Skills overlays, shot templates | per episode |
 
 Each stage ends with low-res previews for approval before anything is finalized.
@@ -69,3 +69,10 @@ Fixes, in order of preference:
 
 ## Lip sync note
 Rhubarb Lip Sync couldn't be run in this environment (running downloaded binaries is blocked), so `vela_lipsync.py` does the analysis in Python. It uses the narration audio's loudness envelope, the ElevenLabs/whisper word timings and the CMU pronouncing dictionary, and outputs the same Rhubarb X/A–H mouth set. Real Rhubarb JSON can be dropped in through `load_rhubarb_json()`.
+
+## Current priority (after Stage 3 approval)
+Character development is **complete for now**. The priority is finishing **Archive 002** (`videos/archive-002-vela/`). Its full low-res preview is awaiting approval. See `docs/PRODUCTION_HANDOFF.md` §11 for the exact next steps.
+
+Post-approval fixes in the live scripts (backward compatible; `vela_v3.blend` is unchanged):
+- `vela_motion.build_nla(time_scale=1.25)` plays the 24-fps actions correctly in 30-fps episodes.
+- `vela_perform.add_tracks` holds each performance layer past its last key (`HOLD`), so eyes and brows no longer release mid-shot.
