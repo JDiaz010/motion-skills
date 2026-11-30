@@ -1,4 +1,4 @@
-# Archive 002 · The Second Moon — with VELA (integration working copy)
+# Archive 002 · The Second Moon — with VELA 
 
 A working copy of the original episode (branch `claude/zen-mayer-1ts8am`, `videos/archive-002-the-second-moon/`, **left untouched**), with VELA and the Index integrated.
 
@@ -9,6 +9,6 @@ A working copy of the original episode (branch `claude/zen-mayer-1ts8am`, `video
 - **Build:** `./make_episode.sh preview` or `./make_episode.sh final` (1080×1920, 30 fps).
 
 ## Status
-- **The full low-res preview is awaiting approval:** `previews/archive002_vela_preview_540x960.mp4` (540×960, 30 fps, 57.5 s, original narration).
-- The final 1080×1920 render has not been done yet. Run `./make_episode.sh final` only after the user approves.
-- Exact next steps, known issues and environment setup: `../../docs/PRODUCTION_HANDOFF.md`.
+- **Final and frozen.** The approved preview is `previews/archive002_vela_preview_540x960.mp4`, and the final is `final/archive002_vela_1080x1920.mp4`. Settings and verification are in [`../../docs/EPISODE_REGISTRY.md`](../../docs/EPISODE_REGISTRY.md).
+- The Blender shots use the shared kit (`production/blender/epkit.py`, `post.py`, `medallion.py`); shots with no ground are listed in `blender/space_shots.txt`.
+- Environment setup, workflows and known issues: [`../../docs/PRODUCTION_HANDOFF.md`](../../docs/PRODUCTION_HANDOFF.md).

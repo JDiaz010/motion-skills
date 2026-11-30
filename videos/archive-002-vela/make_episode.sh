@@ -14,4 +14,5 @@ if [ "${SKIP_BLENDER:-0}" != 1 ]; then
   $PY blender/medallion.py
 fi
 $PY blender/post.py all
-npx remotion render src/index.ts FilmVela "$OUT" --scale=$SCALE --codec=h264 --crf=20
+CRF=20; [ "$MODE" = final ] && CRF=17
+npx remotion render src/index.ts FilmVela "$OUT" --scale=$SCALE --codec=h264 --crf=$CRF --x264-preset=slow --audio-codec=aac --audio-bitrate=192k --pixel-format=yuv420p

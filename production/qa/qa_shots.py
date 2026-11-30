@@ -1,10 +1,10 @@
 """QA for Blender shots: foot/ground contact, Index-to-lens distance, face inside the 9:16 safe area.
-    python qa/qa_shots.py <shot|all>   (reads blender/scenes/<shot>.blend, prints one line per shot)"""
+    python production/qa/qa_shots.py <episode_dir> <shot|all>   (reads <episode>/blender/scenes/<shot>.blend)"""
 import bpy, os, sys, json
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
-HERE = os.path.dirname(os.path.abspath(__file__))
-SC = os.path.join(HERE, "..", "blender", "scenes")
+ARGS = [a for a in sys.argv[1:] if not a.endswith(".py")]
+SC = os.path.join(os.path.abspath(ARGS[0]), "blender", "scenes")
 SAFE = dict(top=210, bottom=1920 - 440, left=60, right=1080 - 170)   # TikTok ∩ YouTube Shorts UI-safe
 
 def ground_z(scn, dg, p, skip):
@@ -51,6 +51,6 @@ def qa(name):
                index_cam_min=min(idx_d), face_outside_safe_samples=face_out)
     print("QA", json.dumps(out), flush=True)
 
-names = sorted(f[:-6] for f in os.listdir(SC) if f.endswith(".blend")) if sys.argv[-1] == "all" else sys.argv[-1].split(",")
+names = sorted(f[:-6] for f in os.listdir(SC) if f.endswith(".blend")) if ARGS[1] == "all" else ARGS[1].split(",")
 for nm in names:
     qa(nm)

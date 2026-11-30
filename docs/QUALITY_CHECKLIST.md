@@ -1,0 +1,45 @@
+# Quality checklist
+
+Run at every preview and before delivering a final. Commands are given from the episode folder.
+
+## Protected assets (every session that renders)
+- [ ] `sha256sum characters/vela/vela_v3.blend characters/vela/backup/stage3_approved/vela_v3.blend` match. The same goes for `vela_base` against stage 1 and `vela_v2` against stage 2. Expected sha256 prefixes: `vela_base` `57c7a462…`, `vela_v2` `2b08e5cd…`, `vela_v3` `443f27b7…`.
+- [ ] `git diff --stat <last-approved-commit> HEAD -- characters` is empty, unless a character change was approved.
+- [ ] The original Archive 002 branch is unchanged: `git log -1 origin/claude/zen-mayer-1ts8am` → `1ab8321`.
+
+## Shots (Blender)
+- [ ] `python ../../production/qa/qa_shots.py . all`:
+  - foot gap within about 1 cm in standing and walking shots (values like +0.2–0.7 m are ray artifacts, so check the minimum)
+  - Index-to-lens distance ≥ 1.4 m
+  - `face_outside_safe_samples` = 0
+- [ ] Stills of each shot (start, middle and end):
+  - no clipping (coat into legs or seat, Index into geometry)
+  - no floating props
+  - no stray outline strokes
+  - no blown-out bloom
+  - VELA's face and glasses readable
+- [ ] Moons share a lighting direction. The palette stays on brand, with crimson only for danger.
+
+## Performance
+- [ ] Lip-sync shapes change on the words, with no flapping in pauses and a mouth that closes at sentence ends.
+- [ ] Eyes look where intended (camera, object or sky). Blinks are irregular, with none mid-word on key emphasis.
+- [ ] Gestures are restrained and don't repeat back to back. The head is stable while talking.
+- [ ] No foot sliding (`bake_root_motion`). Walks resume from an idle loop boundary.
+
+## Edit (Remotion)
+- [ ] `FilmVelaSafeCheck` stills on about 14 frames: every caption, label, note and the chrome sit inside the dashed safe box.
+- [ ] Captions never cover VELA's face or a labelled diagram.
+- [ ] Labels are 34 px or larger, on pills, legible at phone size.
+- [ ] Review every cut at ±0.15 s: no doubled labels during dissolves, no pops to rest pose, no empty frames.
+- [ ] The medallion shows only while VELA is off-screen.
+
+## Science
+- [ ] Every claim is checked and recorded in `INTEGRATION_PLAN.md`. Mechanisms are drawn correctly, effects are shown at a modest scale, and "not to scale" appears where needed.
+
+## Final encode
+- [ ] `ffprobe` shows 1080×1920, `30/1` fps, H.264 `yuv420p`, AAC audio, and the duration equals `EPISODE.durationS`.
+- [ ] Frame count = duration × 30: `ffprobe -count_frames -select_streams v:0 -show_entries stream=nb_read_frames`.
+- [ ] Audio sync: audio duration ≈ video duration (within 0.05 s). Spot-check a mid-film keyword against its caption reveal.
+- [ ] No missing plate frames: each `public/blender/<shot>` count equals the shot's frame count, and no 0-byte placeholders exist (`find blender/frames -size 0`).
+- [ ] Contact sheet of the final at about 1 fps, checked for artifacts. Caption readability checked at phone size.
+- [ ] Record the settings and results in [EPISODE_REGISTRY.md](EPISODE_REGISTRY.md) and the handoff.

@@ -91,4 +91,4 @@ The custom audio-driven lip sync (`characters/vela/vela_lipsync.py`) produces ac
 - **Moons:** maria and crater facets on every moon, and both sky moons lit from one sun direction, so their terminators match.
 - **Mobile readability:** labels at 34–38 px on backing pills. The original tide diagram is used through `OrbitsVela` (a copy with ×1.35 labels).
 - **Safe areas:** captions, chrome, labels and notes all sit inside TikTok ∩ YouTube Shorts (top 210, bottom 440, left 60, right 170), verified with the `FilmVelaSafeCheck` stills.
-- **QA:** `qa/qa_shots.py` measured the grounding gap (now ≤ 1 cm in standing shots), the Index-to-lens distance (≥ 1.5 m) and face safe-area samples (0 outside). I also reviewed every cut ±0.15 s, and removed the double labels during the scene 3 → tide-diagram dissolve.
+- **QA:** `production/qa/qa_shots.py` measured the grounding gap (now ≤ 1 cm in standing shots), the Index-to-lens distance (≥ 1.5 m) and face safe-area samples (0 outside). I also reviewed every cut ±0.15 s, and removed the double labels during the scene 3 → tide-diagram dissolve.

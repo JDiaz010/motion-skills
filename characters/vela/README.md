@@ -84,6 +84,15 @@ VM.bake_secondary(arm, 0, 272)        # coat panels + satchel
 - `transform`: outfit sweep, via `vela_motion.outfit_transform(arm, frame, to_outfit)`
 - `insignia`: lights her Archive pin, sigil and clasp gems
 
+## Layering contract (keep it)
+- The base track (REPLACE) carries the body. The arms layer is REPLACE; the head layer is COMBINE. Expressions and lip sync drive only the face.
+- **Root travel is never keyed by hand.** `bake_root_motion()` derives it from the planted foot (measured slip 0–1 mm). Its planted-foot switch uses hysteresis `hyst = 0.012`, so pelvis roll doesn't flip the foot a frame early.
+- Start walking from an idle **at a loop boundary** (idle frame 0 or 192). A mid-idle crossfade slides a foot by about 3 cm.
+- `walk_to` works in whole 1.132 m cycles. It returns `start_xy`; pass that to `bake_root_motion(start=...)` so she lands on the mark.
+- Weights are rigid per part, blended only at the jacket skirt, elbows and knees (the sheet's rig notes).
+- Tone (`vela_perform.TONES`) changes intensity only: mouth openness, nods, brow accents, gesture size and blink rate.
+- In episode shots, `epkit.polish_lights` adds a `LIMIT_DISTANCE` constraint that keeps the Index at least 1.4 m from the camera.
+
 ## Status
 - Stages 1–3 are approved, with snapshots in `backup/stage{1,2,3}_approved/`.
 - **Use `vela_v3.blend` for production.** In 30-fps episodes, stack actions with `vela_motion.build_nla(..., time_scale=30/24)`.

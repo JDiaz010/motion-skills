@@ -224,7 +224,11 @@ def finish(name, arm, cam, extra_points=None):
     scn.render.fps = FPS
     n = nframes(name)
     scn.frame_start, scn.frame_end = 0, n - 1
-    scn.cycles.samples = 10 if RES[0] < 600 else 48
+    # preview: 10 samples; final: 16 samples + adaptive sampling + OIDN. Verified at 1080x1920:
+    # 16 vs 32 samples differ by 0.18/255 mean (flat-shaded low-poly converges fast), at ~half the time.
+    scn.cycles.samples = 10 if RES[0] < 600 else 16
+    scn.cycles.use_adaptive_sampling = True
+    scn.cycles.adaptive_threshold = 0.02
     scn.cycles.use_denoising = True
     scn.cycles.max_bounces, scn.cycles.diffuse_bounces, scn.cycles.glossy_bounces = 6, 2, 2
     scn.cycles.transparent_max_bounces = 12
@@ -804,6 +808,8 @@ def render(name, kind):
     if kind == "mist":
         mist_mode(scn)
     scn.render.filepath = os.path.join(HERE, "frames", name, kind, "f_")
+    scn.render.use_overwrite = False        # resumable: frames already on disk are skipped
+    scn.render.use_placeholder = True
     bpy.ops.render.render(animation=True)
     print("RENDERED", name, kind, flush=True)
 
