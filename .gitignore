@@ -1,5 +1,4 @@
 # Large, rebuildable binary assets live outside git (see docs/ASSET_LIBRARY.md, assets/manifest.json)
 assets/cache/
 __pycache__/
-__pycache__/
 *.pyc

@@ -47,6 +47,17 @@ A catalogue of what exists and where it lives. Detailed rig controls and the act
 | **Episode template** | `production/episode-template/` | `episode.ts` config, generic Remotion components (`CaptionsVela`, `ChromeVela`, `EndCard`, `FilmVela`, `Labels` with `SAFE`/`Label`/`Note`/`Headline`/`fade`, `Plate`, `SafeCheck`, auto-loading `plates.ts`), `blender/shots.py` skeleton, `make_episode.sh` |
 | QA | `production/qa/qa_shots.py <episode> <shot|all>` | Foot/ground gap, Index-to-lens distance, face inside the safe area |
 
+## Render, assembly and asset tooling
+| Asset | Path | Use |
+|---|---|---|
+| Resumable renderer | `production/render/render_manager.py` | `render` (per frame, verified, manifest, resume; CPU/HIP/HIP RT/CUDA/OptiX; JSON profiles), `status`, `verify` |
+| Recoverable assembly | `production/render/assemble.py` | Remotion in verified chunks + WAV + FFmpeg concat and delivery encode |
+| Benchmark harness | `production/render/benchmark.py` | Seconds/frame and PSNR vs a reference across render variants |
+| Episode QA | `production/qa/qa_episode.py` | Report + contact sheet (plates, fps, stream, decode, peak, speech-to-bed, faces) |
+| Asset manifest + tool | `assets/manifest.json`, `production/assets/asset_tool.py` | Provenance, licence policy, credits, fetchers (CC0 samples, Poly Haven, ambientCG, Freesound) |
+| **Recorded CC0 instruments** | `assets/cache/samples/` (git-ignored; `asset_tool.py fetch-samples`) | VSCO 2 CE + VCSL: string sections (sustain, tremolo, pizzicato), harp, flute, horn, piano, glockenspiel, hand chimes, mark trees, bell tree, frame drum; played by `synth.Sampler` |
+| Windows render PC scripts | `tools/windows/setup.ps1`, `tools/windows/archive.ps1` | Setup (pinned, verified Blender) and sync/build/render/status/post/assemble/bench/backup |
+
 ## Covers / thumbnails
 | Asset | Path | Use |
 |---|---|---|

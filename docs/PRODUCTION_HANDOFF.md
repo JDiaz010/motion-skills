@@ -13,6 +13,7 @@ Branches `claude/archive-003-before-santa` (Archive 003, current) and `claude/ma
 | [EPISODE_TEMPLATE.md](EPISODE_TEMPLATE.md) | How to make a new episode, step by step |
 | [QUALITY_CHECKLIST.md](QUALITY_CHECKLIST.md) | Review gates for previews and finals |
 | [ASSET_LIBRARY.md](ASSET_LIBRARY.md) | Catalogue of reusable assets, code and the production kit |
+| [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Hybrid cloud/PC architecture, resumable rendering, storage, tool evaluations, licence policy, Windows setup |
 | [`characters/vela/README.md`](../characters/vela/README.md) | Rig controls, actions, the Index, layering contract |
 | [`characters/vela/DEVELOPMENT_PLAN.md`](../characters/vela/DEVELOPMENT_PLAN.md) | Character roadmap and stages, coat limits |
 
@@ -118,7 +119,7 @@ Final and frozen. The output, render settings, verification results and remainin
 | `worldkit.window_wall` hides the window when seen from inside | Pass `room=False` (the default adds a "room beyond" plane for exterior views). |
 | `import post` inside an epkit script picks up the PoC's `post.py` | Load the kit's file by path (see `videos/archive-002-vela/cover/cover.py`). |
 | Interactive `sleep` is blocked in the agent shell | Wait on renders with an `until …; do sleep 20; done` loop in a background task. |
-| The cloud container is reclaimed when the session goes idle, which kills a detached render (this happened during the Archive 002 final; disk contents survived) | Keep a background `until` watcher running for the whole render (max 2 h, then re-arm); a scheduled check-in alone does not keep the container alive. To resume, **delete the 0-byte placeholder first** (`find blender/frames -size 0 -delete`), or it is skipped. Then run `render all both` (no rebuild), `medallion`, and `SKIP_BLENDER=1 ./make_episode.sh final`. |
+| The cloud container is reclaimed when the session goes idle, which kills a detached render. **Superseded:** renders now go through `production/render/render_manager.py` (per-frame manifests, verification, resume); just re-run the same command (this happened during the Archive 002 final; disk contents survived) | Keep a background `until` watcher running for the whole render (max 2 h, then re-arm); a scheduled check-in alone does not keep the container alive. To resume, **delete the 0-byte placeholder first** (`find blender/frames -size 0 -delete`), or it is skipped. Then run `render all both` (no rebuild), `medallion`, and `SKIP_BLENDER=1 ./make_episode.sh final`. |
 
 ## 10. Branches and key locations
 - **`claude/archive-003-before-santa`** (created at the user's request for Archive 003; branched from the Archive 002 close-out): everything below plus `videos/archive-003-before-santa/`, `production/blender/worldkit.py`, `production/audio/synth.py`, `production/qa/qa_episode.py` and `characters/vela/vela_wardrobe.py`. **Develop Archive 003 here.**

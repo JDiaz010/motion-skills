@@ -30,7 +30,7 @@ def frames_in(path):
 
 
 def total_frames(ep, comp):
-    out = subprocess.run([NPX, "remotion", "compositions", "src/index.ts", "--quiet"], cwd=ep, capture_output=True,
+    out = subprocess.run([NPX, "remotion", "compositions", "src/index.ts"], cwd=ep, capture_output=True,
                          text=True).stdout
     for line in out.splitlines():
         parts = line.split()

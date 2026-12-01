@@ -9,6 +9,7 @@ This branch holds the production of **The Unknown Archive** vertical videos host
 4. [`docs/EPISODE_TEMPLATE.md`](docs/EPISODE_TEMPLATE.md) — how to make an episode (when starting or continuing one)
 5. [`docs/ASSET_LIBRARY.md`](docs/ASSET_LIBRARY.md) and [`characters/vela/README.md`](characters/vela/README.md) — reusable assets, rig controls and actions
 6. [`docs/QUALITY_CHECKLIST.md`](docs/QUALITY_CHECKLIST.md) — the gates for every preview and final
+6b. [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) — hybrid cloud/PC rendering, resumable renders, storage, tools, asset licensing policy
 7. The current episode's `INTEGRATION_PLAN.md`, and `characters/archivist/` (VELA's locked design, read-only)
 
 **Archive 003 (Before He Was Santa):** in production on branch `claude/archive-003-before-santa`. The preview is awaiting approval; **don't start the final render until the user explicitly approves it.**
@@ -43,6 +44,8 @@ GitHub is the **single source of truth**. A fresh session must be able to resume
 | How to make an episode (steps and planning skeleton) | `docs/EPISODE_TEMPLATE.md` | (the skeleton is copied into each `INTEGRATION_PLAN.md`) |
 | Review gates for previews and finals | `docs/QUALITY_CHECKLIST.md` | — |
 | Catalogue of reusable assets, code and kit | `docs/ASSET_LIBRARY.md` | — |
+| Infrastructure: cloud/PC workflow, render recovery, storage, tool evaluations, licence policy | `docs/INFRASTRUCTURE.md` | — |
+| Third-party asset provenance (one entry per asset) | `assets/manifest.json` (via `production/assets/asset_tool.py`) | — |
 | VELA rig controls, actions, layering, coat limits | `characters/vela/README.md` | `characters/vela/DEVELOPMENT_PLAN.md` (roadmap and stages) |
 | VELA's locked design | the reference sheets in `characters/archivist/` (read-only) | — |
 | An episode's scenes, shot mix, science review, polish notes | episode `README.md` (how to build) | episode `INTEGRATION_PLAN.md` |
