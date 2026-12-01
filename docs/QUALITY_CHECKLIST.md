@@ -46,3 +46,9 @@ Run at every preview and before delivering a final. Commands are given from the 
 - [ ] Moving labels: step through each label that tracks an object at 5 fps; it must fade out before it crosses another note, label or caption.
 - [ ] Loudness: `ffmpeg -i <final> -af volumedetect -vn -f null -` shows a peak below 0 dBFS.
 - [ ] Record the settings and results in [EPISODE_REGISTRY.md](EPISODE_REGISTRY.md) and the handoff.
+
+## Cover / thumbnail
+- [ ] All type sits inside the safe area (x 60–910, y ≥ 210) **and** inside the 3:4 grid crop (y 240–1680).
+- [ ] The title is legible at grid size (view the 3:4 crop at about 270 px wide). The subject reads in one glance.
+- [ ] VELA's face is lit and visible (not the back of her head), with the Index clear of her face. She is on-model, in the episode's outfit.
+- [ ] No compositing seams: no dark rings around glowing objects, and no sky gradient over geometry.

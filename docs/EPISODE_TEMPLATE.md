@@ -63,5 +63,8 @@ Run `PY=/path/to/bpy-python ./make_episode.sh final`. It renders the plates at 1
 - Expect about 6–7 h of Cycles CPU for a one-minute episode. **Keep a background `until` watcher running the whole time**, because the container is reclaimed when the session goes idle. If that happens, follow the resume steps in the handoff §9.
 - Renders are resumable: re-running skips finished frames. Delete 0-byte placeholders first.
 
-## 7. Close out
+## 7. Cover / thumbnail
+Copy `videos/archive-002-vela/cover/` into `$EP/cover/` and adapt it: the pose (action and frame), camera, which sky or subject objects to place on screen, the title, the kicker and the hook. Draft at `RES=540x960`, then render at `RES=1080x1920`, run `python cover/compose.py`, and check it with [QUALITY_CHECKLIST.md](QUALITY_CHECKLIST.md) §Cover. Single stills render in about 40 s at 48 samples.
+
+## 8. Close out
 Update [EPISODE_REGISTRY.md](EPISODE_REGISTRY.md), [PRODUCTION_HANDOFF.md](PRODUCTION_HANDOFF.md) (status and next steps) and, if new reusable assets were made, [ASSET_LIBRARY.md](ASSET_LIBRARY.md). Then commit and push.

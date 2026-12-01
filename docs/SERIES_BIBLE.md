@@ -55,6 +55,11 @@ The creative identity of the series. Technical how-to lives in [PRODUCTION_HANDO
 - **Diagrams:** labels at 34 px or larger on dark pills. Always include "ILLUSTRATIVE DIAGRAM · NOT TO SCALE" where proportions are simplified. A label that follows a moving object fades out before it crosses other text.
 - **Lighting:** night is the house mood: moonlight rim, a soft camera-side face key, and cyan rim light from the Index. Depth comes from layered ridges and atmospheric haze.
 
+## Covers and thumbnails
+- **Layout (9:16):** the kicker "THE UNKNOWN ARCHIVE · ARCHIVE 00N" (Montserrat 600, gold, tracked) above a small gold rule with a diamond; the title in Cinzel (cream, with the key word larger in gold); and a one-line hook question in EB Garamond italic (cream). The art follows below, with the gold hairline frame, vignette and grain.
+- **Art:** VELA *in* the episode's world, in its outfit, reacting to the subject (Archive 002: looking up at the two moons). Her face is visible and lit; the subject is large and luminous; the sky is the night palette with sparse stars.
+- **Must survive the 3:4 grid crop** (TikTok profile view), with type inside the safe area.
+
 ## Motion and editing language
 - Calm and premium with no overshoot. Easing comes from `theme.ts` (`easeIO`, `easeOut`).
 - One camera move per shot. Prefer hard cuts; use dissolves of 0.25–0.5 s for place or time changes, and the Index's holographic transition for jumps between worlds.

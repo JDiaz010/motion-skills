@@ -44,6 +44,11 @@ A catalogue of what exists and where it lives. Detailed rig controls and the act
 | **Episode template** | `production/episode-template/` | `episode.ts` config, generic Remotion components (`CaptionsVela`, `ChromeVela`, `EndCard`, `FilmVela`, `Labels` with `SAFE`/`Label`/`Note`/`Headline`/`fade`, `Plate`, `SafeCheck`, auto-loading `plates.ts`), `blender/shots.py` skeleton, `make_episode.sh` |
 | QA | `production/qa/qa_shots.py <episode> <shot|all>` | Foot/ground gap, Index-to-lens distance, face inside the safe area |
 
+## Covers / thumbnails
+| Asset | Path | Use |
+|---|---|---|
+| Cover generator (Archive 002) | `videos/archive-002-vela/cover/cover.py` + `compose.py` | `cover.py` builds a single still with epkit: VELA posed with an action at a chosen frame, the camera by `CAM`/`AIM`/`LENS`, the Index nudged off her face (`INDEX_OFF`), sky objects placed **by screen position** (`MOONS`), a light along her gaze, and occluding rocks hidden. It renders beauty and mist and applies the kit post. `compose.py` adds the night sky gradient, stars, moon glows, far-ridge haze, vignette, grain, the gold hairline frame and the title type, then writes 9:16 and 3:4 PNGs. Copy and adapt both per episode. |
+
 ## Environment builders (from the approved PoC, imported by epkit)
 `videos/vela-poc-archive-002/build_poc.py` provides:
 - `build_world` (night gradient + stars)

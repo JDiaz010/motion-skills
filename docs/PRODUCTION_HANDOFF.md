@@ -109,6 +109,8 @@ Final and frozen. The output, render settings, verification results and remainin
 | A full-resolution final is about 6.5 h of Cycles CPU (≈20 s per frame for 1,178 plate frames) | Renders are resumable: `use_overwrite=False` and `use_placeholder=True`. Re-running `render` skips finished frames. Check for 0-byte placeholders afterwards (`find blender/frames -size 0`). |
 | Remotion writes full-range `yuvj420p` even with `--pixel-format=yuv420p` | `make_episode.sh` converts to limited-range BT.709 `yuv420p` with ffmpeg (SSIM 0.998). Check `pix_fmt=yuv420p` and `color_range=tv` in `ffprobe`. |
 | `from epkit import *` rebinds the episode's `HERE` to the kit's unset `HERE = None`, so `configure(HERE, …)` fails | Episode `shots.py` files keep their folder in `_DIR` (underscore names aren't star-imported) and call `configure(_DIR, SHOTS)`. The template already does this. |
+| `import post` inside an epkit script loads the **PoC's** `post.py` (`videos/vela-poc-archive-002/` is earlier on `sys.path`) | Load the kit's file by path with `importlib.util.spec_from_file_location` (see `cover/cover.py`). |
+| In the mist pass, the unlit world (sky) is 0 and anything beyond 40 m is 1 | To mask sky, use mist ≈ 0 **and** a black raw beauty render (not the post-processed plate, whose bloom leaks into the mask). |
 | Interactive `sleep` is blocked in the agent shell | Wait on renders with an `until …; do sleep 20; done` loop in a background task. |
 | The cloud container is reclaimed when the session goes idle, which kills a detached render (this happened during the Archive 002 final; disk contents survived) | Keep a background `until` watcher running for the whole render (max 2 h, then re-arm); a scheduled check-in alone does not keep the container alive. To resume, **delete the 0-byte placeholder first** (`find blender/frames -size 0 -delete`), or it is skipped. Then run `render all both` (no rebuild), `medallion`, and `SKIP_BLENDER=1 ./make_episode.sh final`. |
 
@@ -130,6 +132,6 @@ Final and frozen. The output, render settings, verification results and remainin
    1. Confirm or obtain the ElevenLabs narration MP3 and the script. Create the word timings if they're missing.
    2. Follow [EPISODE_TEMPLATE.md](EPISODE_TEMPLATE.md) §1–§5 in `videos/archive-003-<slug>/`. Write `INTEGRATION_PLAN.md` first: the scene table, outfit, tones, Index moments and the science review.
    3. Deliver a 540×960 preview (`./make_episode.sh preview`) for approval. Run [QUALITY_CHECKLIST.md](QUALITY_CHECKLIST.md) first.
-   4. Only after approval, run `./make_episode.sh final`, verify it with the checklist's §Final encode, and close out (§7 of the template).
+   4. Only after approval, run `./make_episode.sh final`, verify it with the checklist's §Final encode, and make the cover and close out (§7–§8 of the template).
 3. Deferred until an episode needs them: render-style presets (cel, flat 2D, cinematic, holographic, wireframe), the Expedition, Astral and Projection outfits, and Rhubarb integration. Each needs the user's approval before work starts.
 4. Archive 002 is done. Change it only if the user asks. If they do: edit the affected shot, rebuild only that shot, re-render it, re-run post, and re-encode (`SKIP_BLENDER=1 ./make_episode.sh final` after the shot is rebuilt and rendered).

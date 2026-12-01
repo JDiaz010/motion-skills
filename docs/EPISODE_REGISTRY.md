@@ -11,6 +11,7 @@ Every episode of **The Unknown Archive**, with its status, location and outputs.
 
 ## Archive 002 · The Second Moon, with VELA
 - **Plan, scenes, science review, polish notes:** [`videos/archive-002-vela/INTEGRATION_PLAN.md`](../videos/archive-002-vela/INTEGRATION_PLAN.md)
+- **Cover / thumbnail:** `cover/archive002_cover_1080x1920.png` (9:16) and `cover/archive002_cover_1080x1440.png` (the 3:4 grid crop). VELA in the Observer coat stands in profile on the ridge, looking up at both moons, under the title "THE SECOND MOON" and the hook "What if Earth had two moons?". Rebuild with `RES=1080x1920 python cover/cover.py && python cover/compose.py`.
 - **Approved preview:** `videos/archive-002-vela/previews/archive002_vela_preview_540x960.mp4` (polish pass, commit `ecd5c04`)
 - **Narration:** the original ElevenLabs MP3 (55.95 s), unchanged. The episode runs 57.5 s (1,725 frames).
 - **Final render settings:**
