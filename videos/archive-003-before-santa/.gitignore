@@ -6,3 +6,4 @@ blender/scenes/
 public/blender/
 *.blend1
 __pycache__/
+public/bed.wav
