@@ -14,8 +14,14 @@ SPACE = ()
 
 def process(shot, i):
     src = os.path.join(HERE, "frames", shot, "beauty", f"f_{i:04d}.png")
-    img = np.asarray(Image.open(src).convert("RGB"), np.float32) / 255
     mp = os.path.join(HERE, "frames", shot, "mist", f"f_{i:04d}.png")
+    out = os.path.join(HERE, "..", "public", "blender", shot)
+    os.makedirs(out, exist_ok=True)
+    dst = os.path.join(out, f"f_{i:04d}.png")
+    srcs = [src] + ([mp] if os.path.exists(mp) else [])
+    if os.environ.get("POST_FORCE") != "1" and os.path.exists(dst) and os.path.getmtime(dst) >= max(map(os.path.getmtime, srcs)):
+        return                                                         # up to date: resumable post
+    img = np.asarray(Image.open(src).convert("RGB"), np.float32) / 255
     if os.path.exists(mp) and shot not in SPACE:
         m = np.asarray(Image.open(mp).convert("L"), np.float32) / 255
         ground = (m < 0.985).astype(np.float32)
@@ -29,9 +35,9 @@ def process(shot, i):
     g1 = np.asarray(bright.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255
     g2 = np.asarray(bright.filter(ImageFilter.GaussianBlur(r * 3)), np.float32) / 255
     img = 1 - (1 - img) * (1 - np.clip(g1 * 0.28 + g2 * 0.32, 0, 1))
-    out = os.path.join(HERE, "..", "public", "blender", shot)
-    os.makedirs(out, exist_ok=True)
-    Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(os.path.join(out, f"f_{i:04d}.png"))
+    tmp = dst + ".tmp.png"
+    Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(tmp)
+    os.replace(tmp, dst)                                               # atomic: never a half-written plate
 
 
 if __name__ == "__main__":

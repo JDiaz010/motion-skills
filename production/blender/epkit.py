@@ -344,14 +344,15 @@ def mist_mode(scn):
 
 
 def render(name, kind):
+    """Resumable, verified, frame-by-frame render with a manifest (production/render/render_manager.py).
+    Device: env EP_DEVICE (CPU default; HIP on an AMD GPU, EP_HIPRT=1 for hardware ray tracing)."""
     bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, "scenes", f"{name}.blend"))
-    scn = bpy.context.scene
-    if kind == "mist":
-        mist_mode(scn)
-    scn.render.filepath = os.path.join(HERE, "frames", name, kind, "f_")
-    scn.render.use_overwrite = False        # resumable: frames already on disk are skipped
-    scn.render.use_placeholder = True
-    bpy.ops.render.render(animation=True)
+    sys.path.insert(0, os.path.join(ROOT, "production", "render"))
+    import render_manager as RM
+    dev = os.environ.get("EP_DEVICE", "CPU")
+    desc = RM.setup_device(bpy, dev, os.environ.get("EP_HIPRT") == "1")
+    RM.render_frames(bpy, os.path.join(HERE, "frames", name), kind, mist_setup=mist_mode if kind == "mist" else None,
+                     device_desc=desc)
     print("RENDERED", name, kind, flush=True)
 
 

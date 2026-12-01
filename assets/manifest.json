@@ -1,0 +1,305 @@
+{
+ "schema": 1,
+ "assets": [
+  {
+   "id": "samples/vcsl/belltree",
+   "name": "Versilian Community Sample Library — belltree",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck Idiophones/Bell Tree/Stroke",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/belltree",
+   "version": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 5,
+   "sha256": "ed8935d4e790e1f4ba589187c304a2e27c287c593fd083f9cb459c948dd6745d",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vcsl/chimes",
+   "name": "Versilian Community Sample Library — chimes",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck Idiophones/Hand Chimes",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/chimes",
+   "version": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 19,
+   "sha256": "2b58c74173e24fb7e5d2c32347e464ece9c5fb1aaff454f6d1f5f57bab8ad0ba",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vcsl/framedrum",
+   "name": "Versilian Community Sample Library — framedrum",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck Membranophones/Frame Drum",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/framedrum",
+   "version": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 18,
+   "sha256": "8cc0a9c8999b1c712b589340d1b2fc8b2b56ddaabf4d0682b29bb976f145930f",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vcsl/glock",
+   "name": "Versilian Community Sample Library — glock",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck Idiophones/Glockenspiel",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/glock",
+   "version": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 6,
+   "sha256": "9741ea639936db78ed912683fcdcaf47af48a710d89b15c91d742aeaddfc0daa",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vcsl/marktrees",
+   "name": "Versilian Community Sample Library — marktrees",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck Idiophones/Mark Trees/Legacy",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/marktrees",
+   "version": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 6,
+   "sha256": "e0845a356e4cb4d3d89d6a4eb4f00dbd5c3389ac1eb9e4a5bacf8b23db81449f",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vcsl/piano",
+   "name": "Versilian Community Sample Library — piano",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand Piano, Steinway B/Sus",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/piano",
+   "version": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 42,
+   "sha256": "f9030dcc412e0b87db0c936818492d54c1e97f1168fbf0524db00ba8af6a0f0c",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/cello_pizz",
+   "name": "VSCO 2 Community Edition — cello_pizz",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello Section/pizzT",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/cello_pizz",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 52,
+   "sha256": "31128d3e8f194c39d9a54a0d06491b6dc69a26ebf09a8c6754e3766b083f7b12",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/cello_sus",
+   "name": "VSCO 2 Community Edition — cello_sus",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello Section/susvib",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/cello_sus",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 27,
+   "sha256": "8dc6aead5ae66a229a25d0988a2d7a71610aa92d83efdf2af8528d123ea6fd2b",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/cello_trem",
+   "name": "VSCO 2 Community Edition — cello_trem",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello Section/trem",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/cello_trem",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 25,
+   "sha256": "082a5a54c69ed5b49697f7650b664a1d6e918e699c61a26f8d343c89b5ad4f1a",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/flute_sus",
+   "name": "VSCO 2 Community Edition — flute_sus",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/flute_sus",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 10,
+   "sha256": "bbc8bc9191d0bf37e124705d181d2c90360ba04a15f824413d5c57cd07efd25e",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/harp",
+   "name": "VSCO 2 Community Edition — harp",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/harp",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 23,
+   "sha256": "665105ec0c2a6b788ec43a5dae8b879f5a2b64a2bf3fe1cc2db2f66b2c463838",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/horn_sus",
+   "name": "VSCO 2 Community Edition — horn_sus",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F Horn/sus",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/horn_sus",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 11,
+   "sha256": "8d1f8b789b1642046ee156ea414fa1a1b55388a22932e64f35046ce10c405bdd",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/viola_sus",
+   "name": "VSCO 2 Community Edition — viola_sus",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola Section/susvib",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/viola_sus",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 26,
+   "sha256": "2bf434d756a9e686f026ba2d0cf61b4aa7ae46726eee3dfa5ec5b4c256449b02",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/violin_pizz",
+   "name": "VSCO 2 Community Edition — violin_pizz",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin Section/Pizz",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/violin_pizz",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 11,
+   "sha256": "60a8f50799e0804e211901f47dfba29590a7a9199f528c4162e3b6b83f840610",
+   "attribution_required": false
+  },
+  {
+   "id": "samples/vsco2ce/violin_sus",
+   "name": "VSCO 2 Community Edition — violin_sus",
+   "kind": "samples",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin Section/susVib",
+   "creator": "Versilian Studios LLC (Sam Gossner et al.)",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "download_date": "2026-12-01",
+   "path": "assets/cache/samples/violin_sus",
+   "version": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+   "attribution": "Courtesy credit (not required): Versilian Studios — VSCO 2 CE / VCSL (CC0)",
+   "episodes": [
+    "a003"
+   ],
+   "notes": "Selected articulation/velocity subset; see production/assets/asset_tool.py SAMPLE_SETS",
+   "files": 11,
+   "sha256": "218a4a96eef448c9d90a1e5a8d2244dc2bea549efc3a400a18c9274c11d3adcf",
+   "attribution_required": false
+  }
+ ]
+}

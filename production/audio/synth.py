@@ -286,3 +286,76 @@ def write_wav(path, buf):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
+
+
+# ------------------------------------------------------------------------- recorded samples --
+import os as _os, re as _re
+SAMPLES = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "assets", "cache", "samples"))
+_NOTE_RE = _re.compile(r"(?:^|_)([A-G]#?)(-?\d)(?=_|\.|$)")
+
+
+def _midi(n, o):
+    return 12 * (o + 1) + {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}[n]
+
+
+def hz_to_midi(f):
+    return 69 + 12 * math.log2(f / 440.0)
+
+
+class Sampler:
+    """A pitched or unpitched instrument from recorded samples in assets/cache/samples/<name>/ (CC0 sets
+    recorded in assets/manifest.json). `available` is False if the cache is missing: callers fall back to synthesis."""
+
+    def __init__(self, name, prefer=("v1", "vl2", "mf", "medium", "rr1")):
+        self.name, self.dir = name, _os.path.join(SAMPLES, name)
+        self.available = _os.path.isdir(self.dir) and any(f.endswith(".wav") for f in _os.listdir(self.dir))
+        self.notes, self.hits, self._cache = {}, [], {}
+        if not self.available:
+            return
+        for f in sorted(_os.listdir(self.dir)):
+            if not f.lower().endswith(".wav"):
+                continue
+            m = _NOTE_RE.search(f)
+            if m:
+                k = _midi(m.group(1), int(m.group(2)))
+                score = sum(p in f for p in prefer)
+                if k not in self.notes or score > self.notes[k][0]:
+                    self.notes[k] = (score, f)
+            else:
+                self.hits.append(f)
+
+    def _load(self, f):
+        if f not in self._cache:
+            x = load_audio(_os.path.join(self.dir, f))
+            thr = np.abs(x).max() * 10 ** (-45 / 20)
+            i0 = max(0, int(np.argmax(np.abs(x) > thr)) - int(0.004 * SR))
+            x = x[i0:]
+            self._cache[f] = x / (np.abs(x).max() + 1e-9)
+        return self._cache[f]
+
+    def note(self, f_or_name, dur=None, release=0.5, gain=1.0):
+        f = note(f_or_name) if isinstance(f_or_name, str) else f_or_name
+        target = hz_to_midi(f)
+        k = min(self.notes, key=lambda m: abs(m - target))
+        x = self._load(self.notes[k][1])
+        ratio = 2 ** ((target - k) / 12)
+        y = np.interp(np.arange(0, len(x) - 1, ratio), np.arange(len(x)), x)
+        if dur is not None:
+            need = int((dur + release) * SR)
+            if len(y) < need:                                   # crossfade-loop the steady middle of the note
+                a, b = int(len(y) * 0.35), int(len(y) * 0.85)
+                xf = min(int(0.25 * SR), (b - a) // 3)
+                seg = y[a:b]
+                out = y[:b].copy()
+                ramp = np.linspace(0, 1, xf)
+                while len(out) < need:
+                    out[-xf:] = out[-xf:] * (1 - ramp) + seg[:xf] * ramp
+                    out = np.concatenate([out, seg[xf:]])
+                y = out
+            y = y[:need].copy()
+            r = int(release * SR)
+            y[-r:] *= np.linspace(1, 0, r) ** 2
+        return y * gain
+
+    def hit(self, i=0, gain=1.0):
+        return self._load(self.hits[i % len(self.hits)]) * gain
