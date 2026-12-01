@@ -1,7 +1,6 @@
 node_modules/
 out/
 work/
-*.wav
 blender/frames/
 blender/scenes/
 public/blender/

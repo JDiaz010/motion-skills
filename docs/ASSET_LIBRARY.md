@@ -11,6 +11,7 @@ A catalogue of what exists and where it lives. Detailed rig controls and the act
 | 🔒 **VELA production rig (current)** | `characters/vela/vela_v3.blend` | Both outfits (`root["outfit"]` 0 = Archivist, 1 = Observer); face, lip-sync, IK, coat, cape and Index controls |
 | 🔒 Earlier approved rigs | `characters/vela/vela_base.blend` (Stage 1), `vela_v2.blend` (Stage 2) | History; use v3 |
 | 🔒 Approved snapshots | `characters/vela/backup/stage{1,2,3}_approved/` | Never edit |
+| **Wardrobe variations** (non-destructive) | `characters/vela/vela_wardrobe.py` | `winter_observer(arm)`: midnight coat, crimson lining, antique-gold trim, fur collar (Archive 003). Material copies + new parts; the master is never saved. Turnaround check: `characters/vela/previews/winter/` |
 | Rig builder + modules | `characters/vela/vela_rig.py`, `vela_observer.py`, `vela_index.py`, `vela_actions.py`, `vela_actions3.py` | Rebuild the rig only for an approved change |
 
 **Animation actions**, authored at 24 fps and played ×1.25 at 30 fps (full list and controls in the [VELA README](../characters/vela/README.md)):
@@ -38,9 +39,11 @@ A catalogue of what exists and where it lives. Detailed rig controls and the act
 | Asset | Path | Use |
 |---|---|---|
 | **epkit** (shared Blender shot toolkit) | `production/blender/epkit.py` | `configure`, `open_asset`, `night_env`, `make_camera`, `key_camera`, `polish_lights`, `body`, `perform`, `present_arms`, `finish` (grounding, rim light, moon detail, plate JSON, render settings), `water`, `space_world`, `space_scene`, `mountains`, `render`, `main` |
+| **worldkit** (environment builders) | `production/blender/worldkit.py` | `sky`, `moon`, `ground`, `light_rig`/`sun`/`point`/`area`, `index_light`; winter (`house`, `pine`, `lantern`, `xmas_tree`); Mediterranean (`med_house`, `rock_tomb_cliff`, `theatre`, `basilica`, `cypress`, `olive_tree`); Dutch (`canal_house` stepped/bell/neck, `canal`, `arch_bridge`); props (`desk`, `open_book`, `candle`, `pouch`, `coins`, `gift_box`, `window_wall`, `cloaked_figure`); `keyframes`. All objects are named `ENV_*` |
+| **synth** (original audio) | `production/audio/synth.py` | Instruments (`celesta`, `bell`, `pluck`, `pad`, `drone`), ambience and SFX (`wind`, `sleigh_bells`, `whoosh`, `sparkle`, `coins`, `thump`, `tick`, `crackle`), `Mix`, `reverb`, `voice_envelope` + `duck`, `normalize`, `write_wav` |
 | Polish helpers | `production/blender/polish.py` | `detail_moons`, `flatten_play_area`, `midground`, `ground_vela`, `add_rim` |
 | Atmosphere post | `production/blender/post.py` | Depth haze + gentle bloom (no Blender compositor needed) |
-| Narrator medallion | `production/blender/medallion.py` | VELA portrait per mouth shape + blink |
+| Narrator medallion | `production/blender/medallion.py` | VELA portrait per mouth shape + blink; `VELA_WARDROBE=<fn>` wears a wardrobe variation |
 | **Episode template** | `production/episode-template/` | `episode.ts` config, generic Remotion components (`CaptionsVela`, `ChromeVela`, `EndCard`, `FilmVela`, `Labels` with `SAFE`/`Label`/`Note`/`Headline`/`fade`, `Plate`, `SafeCheck`, auto-loading `plates.ts`), `blender/shots.py` skeleton, `make_episode.sh` |
 | QA | `production/qa/qa_shots.py <episode> <shot|all>` | Foot/ground gap, Index-to-lens distance, face inside the safe area |
 
@@ -48,6 +51,18 @@ A catalogue of what exists and where it lives. Detailed rig controls and the act
 | Asset | Path | Use |
 |---|---|---|
 | Cover generator (Archive 002) | `videos/archive-002-vela/cover/cover.py` + `compose.py` | `cover.py` builds a single still with epkit: VELA posed with an action at a chosen frame, the camera by `CAM`/`AIM`/`LENS`, the Index nudged off her face (`INDEX_OFF`), sky objects placed **by screen position** (`MOONS`), a light along her gaze, and occluding rocks hidden. It renders beauty and mist and applies the kit post. `compose.py` adds the night sky gradient, stars, moon glows, far-ridge haze, vignette, grain, the gold hairline frame and the title type, then writes 9:16 and 3:4 PNGs. Copy and adapt both per episode. |
+
+## Archive 003 Remotion overlays (reusable patterns)
+`videos/archive-003-before-santa/src/a003/`:
+- `Snow`: deterministic layered snowfall
+- `SleighCross`: silhouette across a plate point
+- `Unmask`: an Index hologram anchored to the exported Index point, whose parts dissolve on words
+- `IrisIn`: a circular Index transition
+- `MapScene`: an illustrative low-poly map, with `mapdata.ts` (Europe, the Mediterranean, the Atlantic, eastern North America), routes and nodes
+- `TimelineScene`: a myth card plus a vertical timeline
+- `InkLift` and `InkPage`: ink drawings anchored to the book-page corners
+- `PlaceLabel`, `LegendTag`
+- `shapes.tsx`: original faceted silhouettes (Santa, bishop, reindeer, sleigh)
 
 ## Environment builders (from the approved PoC, imported by epkit)
 `videos/vela-poc-archive-002/build_poc.py` provides:

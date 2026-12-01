@@ -33,8 +33,16 @@ Run at every preview and before delivering a final. Commands are given from the 
 - [ ] Review every cut at ±0.15 s: no doubled labels during dissolves, no pops to rest pose, no empty frames.
 - [ ] The medallion shows only while VELA is off-screen.
 
+## Audio
+- [ ] Speech-to-bed ratio under the voice is ≥ 10 dB (measure: narration RMS during speech vs bed RMS during speech). Archive 003 is 11.6 dB.
+- [ ] Final mix peaks below −1 dBFS with no clipping (`volumedetect`). The narration is intelligible on a phone speaker.
+- [ ] Every SFX lines up with its visual event (±2 frames); the music has no abrupt cuts at edits.
+- [ ] Music and SFX are original or licensed; no commercial music.
+
 ## Science
-- [ ] Every claim is checked and recorded in `INTEGRATION_PLAN.md`. Mechanisms are drawn correctly, effects are shown at a modest scale, and "not to scale" appears where needed.
+- [ ] Every claim is checked and recorded in `RESEARCH.md` (history) or `INTEGRATION_PLAN.md` (science). Legends are labelled for their whole duration, maps say illustrative, and no brand artwork appears.
+- [ ] Frame rate is consistent: `theme.ts` FPS = `EP_FPS` = plate JSON `fps` = `ffprobe r_frame_rate`.
+- [ ] Mechanisms are drawn correctly, effects are shown at a modest scale, and "not to scale" appears where needed.
 
 ## Final encode
 - [ ] `ffprobe` shows 1080×1920, `30/1` fps, H.264 `yuv420p` with `color_range=tv` (not `yuvj420p`), AAC audio, and the duration equals `EPISODE.durationS`.

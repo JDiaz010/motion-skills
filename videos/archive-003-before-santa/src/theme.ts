@@ -30,6 +30,7 @@ export const C = {
   crimson: '#b8322a',
   crimsonHot: '#e0503c',
   ink: '#0b0d14',
+  cyan: '#4fe3d6',          // Archive Cyan (the Index)
   // Archive 003 · winter
   frost: '#bfe3f2',
   snow: '#f4f1e8',

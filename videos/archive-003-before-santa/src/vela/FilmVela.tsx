@@ -32,5 +32,6 @@ export const FilmVela: React.FC = () => (
     <CaptionsVela />
     <ChromeVela />
     <Audio src={staticFile('narration.mp3')} />
+    {EPISODE.bed && <Audio src={staticFile(EPISODE.bed)} />}
   </AbsoluteFill>
 );

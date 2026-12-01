@@ -1,5 +1,6 @@
 """VELA narrator medallion: portrait stills per mouth shape (+ blink) for the off-screen narration badge.
-    python production/blender/medallion.py <episode_dir>   -> <episode>/public/vela_medallion/*.png"""
+    python production/blender/medallion.py <episode_dir>   -> <episode>/public/vela_medallion/*.png
+    VELA_WARDROBE=winter_observer python ...                -> the same, wearing a vela_wardrobe variation"""
 import bpy, os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -11,6 +12,9 @@ bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "characters", "vela", "vela
 s = bpy.context.scene
 arm = bpy.data.objects["VELA_Rig"]
 arm.pose.bones["root"]["outfit"] = 1
+if os.environ.get("VELA_WARDROBE"):              # optional episode variation, e.g. VELA_WARDROBE=winter_observer
+    import vela_wardrobe as WD
+    getattr(WD, os.environ["VELA_WARDROBE"])(arm)
 VR.reset_pose(arm); VR.set_pose(arm, VA.idle_pose(0.0)); VR.set_expression(arm, "smile")
 arm.pose.bones["root"].rotation_quaternion = VR.world_rot_to_local(arm, "root", Euler((0, 0, math.radians(18)), "ZYX").to_quaternion())
 for o in bpy.data.objects:

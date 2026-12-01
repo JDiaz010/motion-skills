@@ -224,7 +224,8 @@ def finish(name, arm, cam, extra_points=None):
         PL.ground_vela(arm, n0)
         PL.add_rim(arm, cam)
     env = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(
-        ("TIDE_", "SIM_", "POC_", "Sky", "CITY_", "SEA_", "BEACH_", "TURT_", "SPACE_", "ECL_", "MET_", "moon"))]
+        ("TIDE_", "SIM_", "POC_", "Sky", "CITY_", "SEA_", "BEACH_", "TURT_", "SPACE_", "ECL_", "MET_", "moon",
+         "ENV_"))]
     IDX.exclude_from_outlines(env)
     scn.render.resolution_x, scn.render.resolution_y = RES
     scn.render.resolution_percentage = 100
@@ -355,6 +356,19 @@ def render(name, kind):
 
 
 
+def still(name, frames):
+    """Render chosen frames of a built shot (look development, representative stills)."""
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, "scenes", f"{name}.blend"))
+    scn = bpy.context.scene
+    d = os.path.join(HERE, "frames", name, "stills")
+    os.makedirs(d, exist_ok=True)
+    for f in frames:
+        scn.frame_set(f)
+        scn.render.filepath = os.path.join(d, f"f_{f:04d}.png")
+        bpy.ops.render.render(write_still=True)
+        print("STILL", scn.render.filepath, flush=True)
+
+
 def main(g):
     """CLI: build/render shots defined in the calling module's globals `g`."""
     args = [a for a in sys.argv[1:] if not a.endswith(".py")]
@@ -367,3 +381,5 @@ def main(g):
             kinds = ["beauty", "mist"] if (len(args) < 3 or args[2] == "both") else [args[2]]
             for k in kinds:
                 render(nm, k)
+        elif cmd == "still":                     # still <shot> <f1,f2,...> -> frames/<shot>/stills/f_####.png
+            still(nm, [int(x) for x in args[2].split(",")])
