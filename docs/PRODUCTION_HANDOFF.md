@@ -1,7 +1,7 @@
 # The Unknown Archive × VELA — production handoff
 
 The single source of truth for continuing production in a new session. Read it fully before changing anything.
-Branch `claude/magical-brahmagupta-r19qev`. Updated after the **Archive 002 final render** and the consolidation of the production kit.
+Branches `claude/archive-003-before-santa` (Archive 003, current) and `claude/magical-brahmagupta-r19qev` (Archive 002 history). Updated during **Archive 003 preview production**.
 
 **Documentation map** (one owner per topic; see `CLAUDE.md`):
 
@@ -26,7 +26,7 @@ Branch `claude/magical-brahmagupta-r19qev`. Updated after the **Archive 002 fina
 | Archive 002 proof-of-concept | **Approved** (`videos/vela-poc-archive-002/`) |
 | **Archive 002 with VELA** | **Final, delivered and frozen** (`videos/archive-002-vela/final/archive002_vela_1080x1920.mp4`). See [EPISODE_REGISTRY.md](EPISODE_REGISTRY.md) for the settings, verification and limitations. Its shots now run on the shared kit, with identical output. |
 | Production kit (`production/`) | **Done:** the shared Blender shot toolkit, post, medallion, QA and the episode template, all extracted from Archive 002 |
-| **Archive 003** | **Waiting for the user's topic.** Don't start production before it arrives. |
+| **Archive 003 · Before He Was Santa** | **Preview stage** on branch `claude/archive-003-before-santa` (`videos/archive-003-before-santa/`). Research, storyboard, winter outfit, 12 Blender shots, overlays and the original score are done. The 540×960 / 24 fps preview and `QA_REPORT.md` are delivered for approval. **The final render must wait for the user's explicit approval.** |
 | Character-library expansion (render presets, new outfits) | **Paused.** Only build what an episode needs. |
 
 ## 2. Rules (from the user's approvals)
@@ -111,15 +111,22 @@ Final and frozen. The output, render settings, verification results and remainin
 | `from epkit import *` rebinds the episode's `HERE` to the kit's unset `HERE = None`, so `configure(HERE, …)` fails | Episode `shots.py` files keep their folder in `_DIR` (underscore names aren't star-imported) and call `configure(_DIR, SHOTS)`. The template already does this. |
 | `import post` inside an epkit script loads the **PoC's** `post.py` (`videos/vela-poc-archive-002/` is earlier on `sys.path`) | Load the kit's file by path with `importlib.util.spec_from_file_location` (see `cover/cover.py`). |
 | In the mist pass, the unlit world (sky) is 0 and anything beyond 40 m is 1 | To mask sky, use mist ≈ 0 **and** a black raw beauty render (not the post-processed plate, whose bloom leaks into the mask). |
+| faster-whisper model download fails (`cas-server.xethub.hf.co` refused) | Set `HF_HUB_DISABLE_XET=1` (plain LFS download works). Decode audio with ffmpeg and pass a float32 array, because the bundled PyAV rejects `metadata_errors`. |
+| Any script that does `from epkit import *` loses its own `HERE` | Keep the script's folder in an underscore name (`_DIR`, `_HERE`); underscore names aren't star-imported. |
+| VELA drifts out of frame in tracking shots | At 9:16 with a vertical sensor, the horizontal half-angle is only about 12.7° at 30 mm. Aim at the subject (a small lead), and check the plate JSON `face` x after the build. |
+| An emissive "light shaft" mesh renders as an opaque veil | Don't model beams. Use a real area or spot light through the opening; add any haze in post. |
+| `worldkit.window_wall` hides the window when seen from inside | Pass `room=False` (the default adds a "room beyond" plane for exterior views). |
+| `import post` inside an epkit script picks up the PoC's `post.py` | Load the kit's file by path (see `videos/archive-002-vela/cover/cover.py`). |
 | Interactive `sleep` is blocked in the agent shell | Wait on renders with an `until …; do sleep 20; done` loop in a background task. |
 | The cloud container is reclaimed when the session goes idle, which kills a detached render (this happened during the Archive 002 final; disk contents survived) | Keep a background `until` watcher running for the whole render (max 2 h, then re-arm); a scheduled check-in alone does not keep the container alive. To resume, **delete the 0-byte placeholder first** (`find blender/frames -size 0 -delete`), or it is skipped. Then run `render all both` (no rebuild), `medallion`, and `SKIP_BLENDER=1 ./make_episode.sh final`. |
 
 ## 10. Branches and key locations
-- **`claude/magical-brahmagupta-r19qev`** (develop here):
+- **`claude/archive-003-before-santa`** (created at the user's request for Archive 003; branched from the Archive 002 close-out): everything below plus `videos/archive-003-before-santa/`, `production/blender/worldkit.py`, `production/audio/synth.py`, `production/qa/qa_episode.py` and `characters/vela/vela_wardrobe.py`. **Develop Archive 003 here.**
+- **`claude/magical-brahmagupta-r19qev`** (Archive 002 and the production kit up to the cover):
   - `docs/`: this handoff and the five owner docs listed at the top
   - `characters/archivist/`: approved reference sheets and the original builder (read-only)
   - `characters/vela/`: `vela_v3.blend` (**production asset**), `vela_base.blend` and `vela_v2.blend` (history), the scripts (`vela_rig.py`, `vela_observer.py`, `vela_index.py`, `vela_actions*.py`, `vela_motion.py`, `vela_lipsync.py`, `vela_perform.py`), `backup/` (locked), `previews/`, `README.md`, `DEVELOPMENT_PLAN.md`
-  - `production/`: `blender/` (`epkit.py`, `polish.py`, `post.py`, `medallion.py`), `qa/qa_shots.py`, `episode-template/`
+  - `production/`: `blender/` (`epkit.py`, `worldkit.py`\*, `polish.py`, `post.py`, `medallion.py`), `audio/synth.py`\*, `qa/` (`qa_shots.py`, `qa_episode.py`\*), `episode-template/` (\* Archive 003 branch)
   - `videos/vela-poc-archive-002/`: the approved proof-of-concept (`build_poc.py` provides the environment builders that epkit imports)
   - `videos/archive-002-vela/`: Archive 002 with VELA (final, frozen): `INTEGRATION_PLAN.md`, `blender/shots.py`, `src/vela/`, `previews/`, `final/`, `make_episode.sh`
 - **`claude/zen-mayer-1ts8am`:** the original Archive 002 (`videos/archive-002-the-second-moon/`) and the Library of Alexandria short. **Read-only**; read it with `git show` or `git archive`.
@@ -127,11 +134,16 @@ Final and frozen. The output, render settings, verification results and remainin
 - **Ignored, rebuildable intermediates:** `blender/frames/`, `blender/scenes/`, `public/blender/`, `node_modules/`, `out/`. Rebuild them with `make_episode.sh`.
 
 ## 11. Next steps (exact)
-1. **Archive 003 is waiting for its topic.** Don't build anything for it until the user gives the topic.
-2. When the topic arrives:
-   1. Confirm or obtain the ElevenLabs narration MP3 and the script. Create the word timings if they're missing.
-   2. Follow [EPISODE_TEMPLATE.md](EPISODE_TEMPLATE.md) §1–§5 in `videos/archive-003-<slug>/`. Write `INTEGRATION_PLAN.md` first: the scene table, outfit, tones, Index moments and the science review.
-   3. Deliver a 540×960 preview (`./make_episode.sh preview`) for approval. Run [QUALITY_CHECKLIST.md](QUALITY_CHECKLIST.md) first.
-   4. Only after approval, run `./make_episode.sh final`, verify it with the checklist's §Final encode, and make the cover and close out (§7–§8 of the template).
+1. **Archive 003 is waiting for the user's verdict on the preview** (`videos/archive-003-before-santa/out/preview_540x960.mp4` and `QA_REPORT.md`; the open questions are listed in the QA report). Apply requested changes shot by shot:
+   ```bash
+   cd videos/archive-003-before-santa
+   RES=540x960 /tmp/bvenv/bin/python blender/shots.py build <shot>
+   /tmp/bvenv/bin/python blender/shots.py render <shot> both
+   /tmp/bvenv/bin/python ../../production/blender/post.py . <shot>
+   SKIP_BLENDER=1 PY=/tmp/bvenv/bin/python ./make_episode.sh preview
+   /tmp/bvenv/bin/python ../../production/qa/qa_episode.py . out/preview_540x960.mp4
+   ```
+2. **Only after explicit approval:** confirm the final frame rate (24 or the series' 30; at 30, set `FPS` in `src/theme.ts` and `EP_FPS` in `blender/shots.py`, then rebuild all shots and regenerate `vela_mouth.json`). Then run `PY=/tmp/bvenv/bin/python ./make_episode.sh final` with a background keep-alive watcher (handoff §9), verify it with the checklist's §Final encode, make the cover (template §8) and close out (§9).
+3. Merging: the Archive 003 branch contains the full Archive 002 history. When the user wants it, open a PR or merge into the main development branch (ask first).
 3. Deferred until an episode needs them: render-style presets (cel, flat 2D, cinematic, holographic, wireframe), the Expedition, Astral and Projection outfits, and Rhubarb integration. Each needs the user's approval before work starts.
 4. Archive 002 is done. Change it only if the user asks. If they do: edit the affected shot, rebuild only that shot, re-render it, re-run post, and re-encode (`SKIP_BLENDER=1 ./make_episode.sh final` after the shot is rebuilt and rendered).

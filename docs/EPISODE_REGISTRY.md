@@ -7,7 +7,7 @@ Every episode of **The Unknown Archive**, with its status, location and outputs.
 | — | Library of Alexandria (vertical short, before the series format) | none | Delivered (read-only) | branch `claude/zen-mayer-1ts8am`, `videos/library-of-alexandria/` | `library-of-alexandria.mp4` on that branch |
 | 002 | The Second Moon (original, pre-VELA) | none | Work in progress, superseded by the VELA cut (read-only) | branch `claude/zen-mayer-1ts8am` @ `1ab8321`, `videos/archive-002-the-second-moon/` | previews only |
 | 002 | **The Second Moon, with VELA** | VELA (The Observer) | **Final, delivered, frozen** (2026-11-30) | `videos/archive-002-vela/` | `videos/archive-002-vela/final/archive002_vela_1080x1920.mp4` |
-| 003 | — | VELA | **Waiting for the user's topic.** Don't start. | — | — |
+| 003 | **Before He Was Santa** | VELA (winter Observer) | **Preview delivered, awaiting approval** | branch `claude/archive-003-before-santa`, `videos/archive-003-before-santa/` | — (preview: `out/preview_540x960.mp4`, 24 fps) |
 
 ## Archive 002 · The Second Moon, with VELA
 - **Plan, scenes, science review, polish notes:** [`videos/archive-002-vela/INTEGRATION_PLAN.md`](../videos/archive-002-vela/INTEGRATION_PLAN.md)
@@ -44,3 +44,10 @@ Every episode of **The Unknown Archive**, with its status, location and outputs.
   - The city (s05) is simple low-poly boxes.
   - In s03 the "not to scale" note sits over her hair (not her face) for about 1.5 s.
   - The original coast opening ends on its upward tilt into empty sky for about 0.2 s before the cut.
+
+## Archive 003 · Before He Was Santa
+- **Topic and narration:** the historical and folkloric origins of Santa Claus. ElevenLabs narration ("Jessica – Playful Bright Warm"), 58.04 s, used as delivered.
+- **Plan, storyboard, shot manifest, asset inventory:** [`videos/archive-003-before-santa/INTEGRATION_PLAN.md`](../videos/archive-003-before-santa/INTEGRATION_PLAN.md). **History:** [`RESEARCH.md`](../videos/archive-003-before-santa/RESEARCH.md). **Preview QA and render estimate:** [`QA_REPORT.md`](../videos/archive-003-before-santa/QA_REPORT.md).
+- **Preview settings:** plates at 540×960, 10 samples (adaptive, denoised), 24 fps; Remotion at scale 0.5; H.264 CRF 20, then the limited-range conversion; AAC 192k.
+- **Final:** not started; waiting for the user's approval.
+

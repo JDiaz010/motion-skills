@@ -11,7 +11,7 @@ This branch holds the production of **The Unknown Archive** vertical videos host
 6. [`docs/QUALITY_CHECKLIST.md`](docs/QUALITY_CHECKLIST.md) — the gates for every preview and final
 7. The current episode's `INTEGRATION_PLAN.md`, and `characters/archivist/` (VELA's locked design, read-only)
 
-**Archive 003:** don't start production until the user provides the topic.
+**Archive 003 (Before He Was Santa):** in production on branch `claude/archive-003-before-santa`. The preview is awaiting approval; **don't start the final render until the user explicitly approves it.**
 
 ## Non-negotiable rules
 - **Do not redesign VELA** or either approved outfit (The Archivist and The Observer). Don't change her face, proportions, palette or low-poly style.
@@ -19,7 +19,7 @@ This branch holds the production of **The Unknown Archive** vertical videos host
 - **The original Archive 002 is read-only** (branch `claude/zen-mayer-1ts8am`). The finished VELA cut `videos/archive-002-vela/` is **final and frozen**: change it only on request. New episodes start from `production/episode-template/` and the shared kit in `production/`.
 - Keep the script, ElevenLabs narration, Archive branding (night-blue and gold, Cinzel and Montserrat) and 30 fps / 1080×1920 timing.
 - Make **low-res previews for approval** before any final render, and work in stages. Don't replace working systems unnecessarily. Don't expand the character library unless an episode requires it.
-- Git: develop on `claude/magical-brahmagupta-r19qev`. Commit and push there only, and never force-push. Rebuildable renders (`blender/frames`, `blender/scenes`, `public/blender`, `out/`, `node_modules`) are git-ignored.
+- Git: Archive 003 is developed on `claude/archive-003-before-santa` (created at the user's request); Archive 002 and the kit history are on `claude/magical-brahmagupta-r19qev`. Push only to these, and never force-push. Rebuildable renders (`blender/frames`, `blender/scenes`, `public/blender`, `out/`, `node_modules`) are git-ignored.
 
 ## Documentation maintenance policy (permanent)
 GitHub is the **single source of truth**. A fresh session must be able to resume production from the repository alone, without relying on any previous conversation.
