@@ -1,0 +1,9 @@
+node_modules/
+out/
+work/
+*.wav
+blender/frames/
+blender/scenes/
+public/blender/
+*.blend1
+__pycache__/

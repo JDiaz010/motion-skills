@@ -1,12 +1,12 @@
 // Archive end card (youtube-intro-outro): title lockup breathes over the original coast pull-back.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, interpolate} from 'remotion';
-import {C, cinzel, mont, easeOut} from '../theme';
+import {C, cinzel, mont, easeOut, FPS} from '../theme';
 import {EPISODE} from '../episode';
 
 export const EndCard: React.FC = () => {
   const S = EPISODE.signOffAt;
-  const t = useCurrentFrame() / 30 + S;
+  const t = useCurrentFrame() / FPS + S;
   const o = (a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easeOut});
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>

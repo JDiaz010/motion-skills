@@ -1,5 +1,6 @@
 """
-epkit — shared Blender toolkit for Unknown Archive episodes with VELA (30 fps, 9:16).
+epkit — shared Blender toolkit for Unknown Archive episodes with VELA (9:16; 30 fps by default,
+set EP_FPS before importing, e.g. os.environ.setdefault("EP_FPS", "24") in the episode shots.py).
 
 Every episode keeps only its cut list and shot functions in `<episode>/blender/shots.py`:
 
@@ -36,8 +37,8 @@ import build_poc as POC  # noqa: E402
 import polish as PL  # noqa: E402
 
 R = math.radians
-FPS = 30
-TS = 30 / 24
+FPS = int(os.environ.get("EP_FPS", "30"))
+TS = FPS / 24                      # actions are authored at 24 fps
 RES = tuple(int(x) for x in os.environ.get("RES", "360x640").split("x"))
 lin, link, mesh_obj, mat_basic, glow_sprite = POC.lin, POC.link, POC.mesh_obj, POC.mat_basic, POC.glow_sprite
 

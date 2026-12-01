@@ -2,7 +2,7 @@
 // The medallion appears only while VELA narrates off-screen; its mouth follows the lip-sync cues.
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, interpolate} from 'remotion';
-import {C, mont, easeOut} from '../theme';
+import {C, mont, easeOut, FPS} from '../theme';
 import mouth from '../data/vela_mouth.json';
 import {EDIT} from './edit';
 import {EPISODE} from '../episode';
@@ -16,7 +16,7 @@ const shapeAt = (f: number) => {
 const BLINKS = Array.from({length: 40}, (_, i) => 1.2 + i * 3.6 + ((i * 7) % 5) * 0.15);   // irregular, ~every 3.6 s
 
 const Medallion: React.FC<{f: number; o: number}> = ({f, o}) => {
-  const t = f / 30;
+  const t = f / FPS;
   const blink = BLINKS.some((b) => t >= b && t < b + 0.12);
   const src = blink ? 'blink' : shapeAt(f);
   return (
@@ -30,7 +30,7 @@ const Medallion: React.FC<{f: number; o: number}> = ({f, o}) => {
 
 export const ChromeVela: React.FC = () => {
   const f = useCurrentFrame();
-  const t = f / 30;
+  const t = f / FPS;
   // medallion visible when VELA is not on screen (0.3 s fades)
   const off = EDIT.filter((c) => !c.vela);
   const mo = Math.max(0, ...off.map((c) => Math.min(

@@ -31,7 +31,7 @@ const faceAt = (t: number) => {
   const p = PLATE_AT.find((x) => t >= x.t0 && t < x.t1);
   if (!p) return null;
   const pl = PLATES[p.shot];
-  const fr = pl.frames[Math.max(0, Math.min(pl.frames.length - 1, Math.round((t - p.t0) * 30)))];
+  const fr = pl.frames[Math.max(0, Math.min(pl.frames.length - 1, Math.round((t - p.t0) * (pl.fps || 30))))];
   return fr && fr.face && fr.face[2] > 0 ? fr.face : null;
 };
 

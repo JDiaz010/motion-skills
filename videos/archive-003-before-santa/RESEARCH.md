@@ -1,0 +1,54 @@
+# Archive 003 · Before He Was Santa — historical research
+
+The fact base for the episode's visuals, labels and science/history review. It separates **documented history** from **tradition** and **legend**, and records uncertainties. The narration is final (ElevenLabs); this file decides how each line is *shown*, not what is *said*.
+
+Legend for the confidence column: **D** documented (contemporary or near-contemporary evidence, or physical evidence) · **T** tradition (accepted by the Church or by later sources, but not contemporary) · **L** legend (hagiography, written centuries later) · **M** myth (a popular claim that is false).
+
+## Claims in the narration
+
+| Time (s) | Narration | Verdict | Confidence | How we show it |
+|---|---|---|---|---|
+| 0.0–3.9 | "Santa Claus was once a real person" | Broadly fair as a hook: Santa Claus derives from **Saint Nicholas of Myra**, probably a real 4th-century bishop. Nothing about his life is documented by contemporary sources. | D (that the figure derives from Nicholas), T (Nicholas's existence and office) | The Index "unmasks" the Santa silhouette into a bishop's silhouette. No portrait claims. |
+| 4.5–7.5 | "Before the flying reindeer, the red suit, and the North Pole" | Correct order: all three are 19th-century American additions (reindeer 1821/1823; the North Pole home via Thomas Nast in the 1860s; red suit common by c. 1900). | D | Three elements dissolve away from the silhouette. |
+| 8.1–8.8 | "there was Nicholas" | — | T | Label: **SAINT NICHOLAS OF MYRA · 4TH CENTURY AD**. |
+| 9.5–11.4 | "Nearly 1,700 years ago" | Nicholas is traditionally dated c. 270 – c. 343 and is associated with the Council of Nicaea (325, unconfirmed). 2025 − 1,700 = 325: consistent. | T | No exact year on screen; "4TH CENTURY AD". |
+| 11.5–14.3 | "the ancient city of Myra, in what is now Turkey" | Myra, in Lycia (Roman province), is today **Demre, Antalya Province, Türkiye**. Known for Lycian **rock-cut tombs** carved like timber house façades, a large **Roman theatre** (rebuilt after the 141 earthquake), and its harbour Andriake. Mediterranean climate: **no snow**. | D | Reconstruction: cliff-face rock tombs, theatre, limestone buildings with terracotta roofs, cypresses and olives, the sea. Label: **MYRA · LYCIA**, sub-label "today Demre, Türkiye". |
+| 14.8–16.9 | "lived a bishop known for his generosity" | His reputation for generosity comes from the hagiographic *Lives* (earliest surviving written c. 700–9th century; Michael the Archimandrite, Symeon Metaphrastes). Bishop of Myra: T. | T / L | VELA among the buildings; a late-antique basilica silhouette. The church in Demre today is 6th-century and later, so we show a *generic* small basilica, not "his church". |
+| 17.6–22.8 | "According to legend, he secretly delivered gold to a struggling family under the cover of darkness" | **The dowry legend**: a ruined father could not pay dowries for his three daughters. Nicholas secretly threw a bag of gold through the window at night, three times, and the third time he was recognised. Medieval art (Golden Legend; Bicci di Lorenzo panel, the Met) shows gold balls or purses through a window. | L | **Stylized reenactment**, labelled **LEGEND · RECONSTRUCTION**. A cloaked figure seen from behind (no face), a moonlit window, a pouch tossed through it, coins glinting. |
+| 23.4–24.9 | "He wanted nothing in return" | Part of the legend (he asked to be kept secret). | L | The pouch rests on the sill; the figure walks away. |
+| 25.7–28.9 | "Centuries passed and his story traveled across Europe" | His cult spread from Byzantium to the West. His **relics were taken to Bari, Italy, in 1087**. Nicholas became one of the most popular saints of medieval Europe (patron of children, sailors, merchants). Feast day: **6 December**. | D | Animated map: Myra → Bari (1087) → across Europe → the Low Countries. Dates are shown only where documented. |
+| 29.4–31.1 | "The Dutch called him Sinterklaas" | **Sinterklaas** celebrations in the Netherlands are documented from the Middle Ages, and Jan Steen's *The Feast of St Nicholas* (c. 1665–68, Rijksmuseum) shows children's gifts, a shoe, sweets and gingerbread. The steamboat arrival "from Spain" comes from Jan Schenkman's 1850 book, so we don't show it in a 17th-century scene. | D | A 17th-century Dutch canal street at night (stepped and bell gables), and a hearth with a wooden shoe and gifts. Label: **NETHERLANDS · 17TH CENTURY**. No Zwarte Piet (a later, 19th-century addition, and contested). |
+| 31.6–33.3 | "When these traditions reached America" | **Contested.** Dutch settlers founded New Amsterdam (1620s), but scholars find **little evidence** of Sinterklaas customs there. The documented American revival is literary, in **New York, from 1809** (Washington Irving's *Knickerbocker's History of New York*), with "Santa Claus" in a New York newspaper already in **1773**. | D (the New York literary revival) / uncertain (continuity) | The map arc ends at **New York**, not "New Amsterdam". No claim of unbroken continuity. |
+| 33.6–36.3 | "poems and illustrations gave him flying reindeer" | **1821**: *The Children's Friend* ("Old Santeclaus with Much Delight", publ. William B. Gilley, NY) is the first known Santa with a reindeer and sleigh (one reindeer in its illustration). **1823**: *A Visit from St. Nicholas* ("'Twas the Night Before Christmas"), published **anonymously** in the Troy *Sentinel* on 23 December 1823, gives **eight flying reindeer**. It was attributed to Clement Clarke Moore (from 1837; Moore claimed it in 1844). Authorship is disputed (Henry Livingston Jr.). | D | An open 1820s book; the ink engraving lifts off the page into a sleigh and eight reindeer. Label: **1823 · "A VISIT FROM ST. NICHOLAS"**. We don't name an author. |
+| 36.5–39.9 | "a magical sleigh, and eventually his familiar appearance" | **Thomas Nast**, *Harper's Weekly*, 33 Christmas drawings 1863–1886 (first: "Santa Claus in Camp", 3 January 1863). These fixed the bearded, rotund, fur-trimmed Santa and the North Pole workshop. Colour versions and other illustrators gave the red suit, common by the early 1900s (Puck magazine, postcards). | D | The engraving gains Nast-like cross-hatching, then colour. Label: **1863 · HARPER'S WEEKLY**. No reproduction of actual Nast artwork; our own stylised drawing. |
+| 40.4–43.6 | "And no, Coca-Cola didn't invent Santa Claus" | **Correct.** Red-and-white, rotund Santas predate 1931 (examples 1902–1925). Coca-Cola says so in its own FAQ. | D | Timeline: 4th c. → 1087 → 17th c. → 1821/1823 → 1863 → c. 1900 (red suit common) → **1931**. |
+| 44.0–47.4 | "Its advertisements simply helped popularize the image we know today" | **Correct.** Haddon Sundblom painted Santa for Coca-Cola from **1931** (to 1964). The massive reach of the campaign fixed the image worldwide. | D | 1931 marker labelled "advertising popularizes the image". **No Coca-Cola logo or artwork** (trademark); text only. |
+| 47.9–57.6 | "Beneath centuries of folklore and Christmas magic, the legend began with something remarkably human…" | Interpretive and fair: it explicitly calls it a legend. | — | The pouch match-cuts to a modern gift; VELA closes the archive. |
+
+## Visual accuracy rules for the artists
+- **Myra is not snowy or "medieval European"**: it's a Mediterranean Roman-Lycian city. Use limestone, terracotta, rock-cut tombs with house-like façades, the theatre, cypress and olive trees, the sea, and a warm night with oil lamps.
+- **Nicholas is a 4th-century bishop.** The later mitre and crozier iconography is medieval. For the silhouette we use a simple late-antique bishop's outline (cloak, staff) and **no face**. In the reenactment he is a cloaked figure seen from behind.
+- **The legend scene is labelled as legend** for its whole duration.
+- **Sinterklaas (17th century):** canal houses with stepped and bell gables, brick, shutters, a shoe by the hearth, gingerbread and sweets. No steamboat, no Zwarte Piet.
+- **American literature:** a period book (1820s), with engraving-style line art drawn by us. Nast's look is evoked, not copied.
+- **Advertising:** no brand artwork, logos or trade dress; the year and a neutral text label only.
+
+## Uncertainties to keep in mind
+1. Nicholas's life (birth in Patara, Council of Nicaea, the slap of Arius) is tradition, not documented. We avoid all of it.
+2. The authorship of *A Visit from St. Nicholas* is disputed, so we name the poem, not the poet.
+3. The degree of Dutch-colonial continuity is debated. We imply transmission by literature, which is documented.
+4. Exact relic details (how much remains in Demre, and the date the ships arrived in Bari) vary. We use only the year 1087.
+
+## Sources
+- Britannica, "St. Nicholas": https://www.britannica.com/biography/Saint-Nicholas
+- St. Nicholas Center, early sources and "Three Impoverished Maidens": https://www.stnicholascenter.org/who-is-st-nicholas/real-person/early-sources · https://www.stnicholascenter.org/who-is-st-nicholas/stories-legends/traditional-stories/life-of-nicholas/three-impoverished-maidens
+- The Met, Bicci di Lorenzo, *Saint Nicholas Providing Dowries*: https://www.metmuseum.org/art/collection/search/435668
+- Myra (rock tombs, theatre, church, 1087 translation): https://en.wikipedia.org/wiki/Myra · https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/exposing-st-nicholas-christian-capital/
+- Rijksmuseum, Jan Steen, *The Feast of St Nicholas* (1665–68): https://www.rijksmuseum.nl/en/collection/SK-A-385
+- UC Berkeley News (Dewulf) on Sinterklaas and Santa: https://news.berkeley.edu/2023/12/21/for-the-dutch-santa-is-tall-and-skinny-what-happened-to-him-in-america/
+- St. Nicholas Center, "Origin of Santa": https://www.stnicholascenter.org/who-is-st-nicholas/origin-of-santa
+- Britannica, "How did Saint Nicholas inspire the creation of Santa Claus": https://www.britannica.com/question/How-did-Saint-Nicholas-inspire-the-creation-of-Santa-Claus
+- *Old Santeclaus with Much Delight* (1821): https://en.wikipedia.org/wiki/Old_Santeclaus_with_Much_Delight · https://rpo.library.utoronto.ca/poems/old-santeclaus
+- *A Visit from St. Nicholas* (1823; authorship): https://britannica.com/topic/A-Visit-from-St-Nicholas · https://en.wikipedia.org/wiki/A_Visit_from_St._Nicholas
+- Thomas Nast, *Harper's Weekly* 1863–1886: https://library.osu.edu/site/thomasnast/merry-old-santa-claus/ · https://www.metmuseum.org/art/collection/search/429261 · https://www.smithsonianmag.com/history/civil-war-cartoonist-created-modern-image-santa-claus-180971074/
+- Coca-Cola and Sundblom (1931): https://www.coca-colacompany.com/about-us/history/haddon-sundblom-and-the-coca-cola-santas · https://www.coca-cola.com/us/en/about-us/faq/did-coca-cola-create-santa-claus · https://snopes.com/cokelore/santa.asp
