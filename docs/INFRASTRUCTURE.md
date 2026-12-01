@@ -66,6 +66,22 @@ Verdicts: **Adopt** (now or on the PC) · **Trial** (benchmark first) · **Later
 
 ---
 
+## 2b. Benchmarks (measured, not estimated)
+Cloud, 4-core CPU, 1080×1920, Archive 003 frames, against a 64-sample reference ([raw CSV](benchmarks/2026-12-01_cloud-cpu-4core_a003.csv)):
+
+| Variant | Myra walk | Finale | Page (interior) | Quality vs reference |
+|---|---|---|---|---|
+| 64 samples (reference) | 99.8 s | 92.8 s | 74.2 s | — |
+| 16 samples + adaptive + OIDN | 27.2 s | 25.8 s | 20.2 s | PSNR 46–54 dB, ≤ 0.44/255 mean error |
+| **8 samples + adaptive + OIDN** | **15.0 s** | **14.7 s** | **10.8 s** | PSNR 43–52 dB, ≤ 0.66/255 (visually identical) |
+| 16 samples, no Freestyle | 24.1 s | 23.1 s | 19.9 s | PSNR 36 dB: the ink outline disappears, so the **look changes** |
+
+**Findings:**
+- **8 samples with OIDN is the new recommended final setting.** It's about 45% faster at no visible cost; this is proposed and needs your approval before any final uses it.
+- Freestyle costs only 5–10% and is part of the approved look, so it stays.
+- HIP, HIP RT and EEVEE were correctly reported as unavailable in the cloud (no GPU or EGL). Measure them on your PC with `archive.ps1 bench`, which runs the same frames and variants for a like-for-like table.
+- A hardening fix came out of this: EEVEE on a GPU-less Linux machine aborts Blender outright. The harness now detects that and writes results after every variant.
+
 ## 3. Proposed production architecture
 ```
    Claude mobile app ──► Cloud session (Claude Code)                     Your Windows PC (Ryzen 5 5600X, RX 7700 XT)

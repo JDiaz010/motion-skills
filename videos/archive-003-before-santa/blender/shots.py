@@ -243,7 +243,7 @@ def s04_myra_walk():
     keys = []
     for f in (0, n // 2, n - 1):
         p = root_pos(arm, f)
-        keys.append((f, p + Vector((2.6, -3.1, 1.25)), p + Vector((0.15, 1.0, 1.45))))
+        keys.append((f, p + Vector((2.6, -3.1, 1.25)), p + Vector((-0.75, 0.5, 1.45))))
     key_camera(cam, tgt, keys)
     finish(name, arm, cam)
 
@@ -405,7 +405,7 @@ def s08_canal():
     keys = []
     for f in (0, n - 1):                      # side track from the near quay, looking across the canal at the gables
         p = root_pos(arm, f)
-        keys.append((f, Vector((-4.6, p.y - 1.2, 1.7)), Vector((8.0, p.y + 1.8, 4.6))))
+        keys.append((f, Vector((-4.6, p.y - 1.2, 1.7)), Vector((8.0, p.y + 3.2, 2.6))))
     key_camera(cam, tgt, keys)
     finish(name, arm, cam)
 

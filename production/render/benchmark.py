@@ -39,6 +39,9 @@ def configure(bpy, name, res):
     scn.render.use_freestyle = s.get("freestyle", True)
     scn.render.use_persistent_data = True
     if dev == "EEVEE":
+        import ctypes.util
+        if sys.platform.startswith("linux") and not ctypes.util.find_library("EGL"):
+            raise RuntimeError("EEVEE needs a GPU/EGL context (not available on this machine)")
         scn.render.engine = "BLENDER_EEVEE"
         scn.eevee.taa_render_samples = s["eevee_samples"]
         for attr, val in (("use_shadows", True), ("use_raytracing", True), ("use_volumetric_shadows", True)):
@@ -56,6 +59,13 @@ def configure(bpy, name, res):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import render_manager as RM
     return RM.setup_device(bpy, dev, hiprt)
+
+
+def write_csv(out, rows):
+    with open(os.path.join(out, "results.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["shot", "frame", "variant", "device", "seconds", "psnr_db", "mean_abs_8bit"])
+        w.writeheader()
+        w.writerows(rows)
 
 
 def load_png(bpy, path):
@@ -93,12 +103,19 @@ def main(argv):
             scn.frame_set(int(frame))
             p = os.path.join(out, f"{shot}_{frame}_{v}.png")
             scn.render.filepath = p
-            bpy.ops.render.render(write_still=True)                   # warm-up (kernel compile, BVH, shaders)
-            t = time.time()
-            bpy.ops.render.render(write_still=True)
-            sec = time.time() - t
+            try:
+                if VARIANTS[v][0] != "CPU":
+                    bpy.ops.render.render(write_still=True)           # GPU warm-up (kernel compile, shaders)
+                t = time.time()
+                bpy.ops.render.render(write_still=True)
+                sec = time.time() - t
+                if not os.path.exists(p):
+                    raise RuntimeError("no image written")
+            except Exception as e:                                     # e.g. EEVEE without a GPU (cloud)
+                rows.append({"shot": shot, "frame": frame, "variant": v, "device": f"unavailable: {e}"}); continue
             rows.append({"shot": shot, "frame": frame, "variant": v, "device": desc, "seconds": round(sec, 2)})
             print(f"BENCH {shot}:{frame} {v:12} {sec:7.2f} s  [{desc}]", flush=True)
+            write_csv(out, rows)                                       # incremental: a hard crash loses nothing
     for r in rows:                                                     # quality vs the reference variant
         refp = os.path.join(out, f"{r['shot']}_{r['frame']}_{ref_name}.png")
         p = os.path.join(out, f"{r['shot']}_{r['frame']}_{r['variant']}.png")
@@ -107,10 +124,7 @@ def main(argv):
             mse = float(((A - B) ** 2).mean())
             r["psnr_db"] = round(10 * np.log10(1.0 / max(mse, 1e-12)), 1)
             r["mean_abs_8bit"] = round(float(np.abs(A - B).mean()) * 255, 2)
-    with open(os.path.join(out, "results.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["shot", "frame", "variant", "device", "seconds", "psnr_db", "mean_abs_8bit"])
-        w.writeheader()
-        w.writerows(rows)
+    write_csv(out, rows)
     print("RESULTS", os.path.join(out, "results.csv"))
 
 

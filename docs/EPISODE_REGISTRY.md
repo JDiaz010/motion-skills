@@ -7,7 +7,7 @@ Every episode of **The Unknown Archive**, with its status, location and outputs.
 | — | Library of Alexandria (vertical short, before the series format) | none | Delivered (read-only) | branch `claude/zen-mayer-1ts8am`, `videos/library-of-alexandria/` | `library-of-alexandria.mp4` on that branch |
 | 002 | The Second Moon (original, pre-VELA) | none | Work in progress, superseded by the VELA cut (read-only) | branch `claude/zen-mayer-1ts8am` @ `1ab8321`, `videos/archive-002-the-second-moon/` | previews only |
 | 002 | **The Second Moon, with VELA** | VELA (The Observer) | **Final, delivered, frozen** (2026-11-30) | `videos/archive-002-vela/` | `videos/archive-002-vela/final/archive002_vela_1080x1920.mp4` |
-| 003 | **Before He Was Santa** | VELA (winter Observer) | **Preview delivered, awaiting approval** | branch `claude/archive-003-before-santa`, `videos/archive-003-before-santa/` | — (preview: `out/preview_540x960.mp4`, 24 fps) |
+| 003 | **Before He Was Santa** | VELA (winter Observer) | **Preview delivered, awaiting approval** | branch `claude/archive-003-before-santa`, `videos/archive-003-before-santa/` | — (preview: `previews/archive003_preview_540x960_24fps.mp4`, 24 fps) |
 
 ## Archive 002 · The Second Moon, with VELA
 - **Plan, scenes, science review, polish notes:** [`videos/archive-002-vela/INTEGRATION_PLAN.md`](../videos/archive-002-vela/INTEGRATION_PLAN.md)
@@ -49,5 +49,6 @@ Every episode of **The Unknown Archive**, with its status, location and outputs.
 - **Topic and narration:** the historical and folkloric origins of Santa Claus. ElevenLabs narration ("Jessica – Playful Bright Warm"), 58.04 s, used as delivered.
 - **Plan, storyboard, shot manifest, asset inventory:** [`videos/archive-003-before-santa/INTEGRATION_PLAN.md`](../videos/archive-003-before-santa/INTEGRATION_PLAN.md). **History:** [`RESEARCH.md`](../videos/archive-003-before-santa/RESEARCH.md). **Preview QA and render estimate:** [`QA_REPORT.md`](../videos/archive-003-before-santa/QA_REPORT.md).
 - **Preview settings:** plates at 540×960, 10 samples (adaptive, denoised), 24 fps; Remotion at scale 0.5; H.264 CRF 20, then the limited-range conversion; AAC 192k.
-- **Final:** not started; waiting for the user's approval.
+- **Preview QA:** all automated checks pass (see QA_REPORT.md). The music uses recorded CC0 instruments (VSCO 2 CE + VCSL); ambience and SFX are still synthesised.
+- **Final:** not started; waiting for the user's approval. Measured options: about 5 h cloud CPU at 8 samples (recommended) or about 8 h at 16; your GPU is unmeasured.
 

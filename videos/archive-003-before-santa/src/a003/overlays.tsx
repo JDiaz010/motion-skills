@@ -353,7 +353,10 @@ export const InkPage: React.FC<{start: number}> = ({start}) => {
   const t = useT(start);
   const b = pageBox('s11_page', t);
   if (!b) return null;
-  const w = b.x1 - b.x0, h = b.y1 - b.y0;
+  // draw inside the part of the page that is on screen and inside the safe area
+  const vx0 = Math.max(b.x0, SAFE.left + 20), vx1 = Math.min(b.x1, SAFE.right - 20);
+  const vy0 = Math.max(b.y0, SAFE.top + 330), vy1 = Math.min(b.y1, SAFE.bottom - 330);
+  const w = vx1 - vx0, h = vy1 - vy0;
   const ink = '#2a1a10';
   const draw1 = ramp(t, 36.55, 37.6, easeIO);
   const draw2 = ramp(t, 37.9, 38.9, easeIO);
@@ -362,7 +365,7 @@ export const InkPage: React.FC<{start: number}> = ({start}) => {
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-        <g transform={`translate(${b.x0 + w * 0.04},${b.y0 + h * 0.3}) scale(${(w * 0.46) / 140})`}>
+        <g transform={`translate(${vx0},${vy0 + h * 0.18}) scale(${(w * 0.46) / 140})`}>
           <g strokeDasharray={L} strokeDashoffset={L * (1 - draw1)}>
             <Sleigh fill="none" stroke={ink} sw={1.8} />
             <g transform="translate(-10,-38) scale(0.55)">
@@ -370,7 +373,7 @@ export const InkPage: React.FC<{start: number}> = ({start}) => {
             </g>
           </g>
         </g>
-        <g transform={`translate(${b.x0 + w * 0.58},${b.y0 + h * 0.1}) scale(${(h * 0.8) / 140})`}>
+        <g transform={`translate(${vx0 + w * 0.56},${vy0}) scale(${Math.min(h * 0.95 / 140, w * 0.42 / 100)})`}>
           <g strokeDasharray={L} strokeDashoffset={L * (1 - draw2)}>
             <SantaBody fill="none" stroke={ink} sw={1.6} />
           </g>

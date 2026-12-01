@@ -92,4 +92,4 @@ See [RESEARCH.md](RESEARCH.md) for every claim, its verdict (documented / tradit
 - Live renders are reviewed in [QA_REPORT.md](QA_REPORT.md).
 
 ## Status
-**Preview stage.** Narration timing, research, art direction, assets and the 540×960 / 24 fps preview are in progress or delivered. The final 1080×1920 render is **not started** and is waiting for the user's explicit approval.
+**Preview delivered** (`previews/archive003_preview_540x960_24fps.mp4`, contact sheet, environment stills; QA in QA_REPORT.md). The score v2 uses recorded CC0 instruments. The final 1080×1920 render is **not started** and is waiting for the user's explicit approval.

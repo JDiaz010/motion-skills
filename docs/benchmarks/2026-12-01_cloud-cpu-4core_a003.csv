@@ -1,0 +1,19 @@
+shot,frame,variant,device,seconds,psnr_db,mean_abs_8bit
+s04_myra_walk,50,ref_cpu64,CPU,99.76,120.0,0.0
+s04_myra_walk,50,cpu16,CPU,27.24,49.8,0.33
+s04_myra_walk,50,cpu8,CPU,14.99,47.2,0.48
+s04_myra_walk,50,cpu16_nofs,CPU,24.13,36.0,0.65
+s04_myra_walk,50,hiprt16,unavailable: No HIP device found. Check the GPU driver and Blender's GPU support.,,,
+s04_myra_walk,50,eevee,unavailable: EEVEE needs a GPU/EGL context (not available on this machine),,,
+s14_finale,120,ref_cpu64,CPU,92.77,120.0,0.0
+s14_finale,120,cpu16,CPU,25.77,46.2,0.44
+s14_finale,120,cpu8,CPU,14.67,43.4,0.66
+s14_finale,120,cpu16_nofs,CPU,23.11,35.6,0.74
+s14_finale,120,hiprt16,unavailable: No HIP device found. Check the GPU driver and Blender's GPU support.,,,
+s14_finale,120,eevee,unavailable: EEVEE needs a GPU/EGL context (not available on this machine),,,
+s11_page,45,ref_cpu64,CPU,74.21,120.0,0.0
+s11_page,45,cpu16,CPU,20.18,54.3,0.23
+s11_page,45,cpu8,CPU,10.76,52.5,0.33
+s11_page,45,cpu16_nofs,CPU,19.89,54.3,0.23
+s11_page,45,hiprt16,unavailable: No HIP device found. Check the GPU driver and Blender's GPU support.,,,
+s11_page,45,eevee,unavailable: EEVEE needs a GPU/EGL context (not available on this machine),,,
